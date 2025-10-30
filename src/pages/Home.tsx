@@ -84,6 +84,6 @@ export default function Home() {
         {viewState === 'result' && <AnalysisResult onNewAnalysis={handleNewAnalysis} />}
       </div>
 
-      
+      <WhatsAppButton />
     </div>;
 }
