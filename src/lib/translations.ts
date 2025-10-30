@@ -64,7 +64,7 @@ export const translations = {
     
     checklist: {
       title: 'Checklist do Instagram que Atrai Clientes',
-      subtitle: 'Mais de 30 itens para transformar seu perfil',
+      subtitle: 'Transforme o seu Instagram em uma máquina de atrair novos clientes',
       progress: 'Progresso',
       completed: 'completo',
       categories: {
@@ -159,7 +159,7 @@ export const translations = {
     
     checklist: {
       title: 'Checklist for Instagram that Attracts Clients',
-      subtitle: 'Over 30 items to transform your profile',
+      subtitle: 'Transform your Instagram into a machine to attract new clients',
       progress: 'Progress',
       completed: 'complete',
       categories: {
@@ -254,7 +254,7 @@ export const translations = {
     
     checklist: {
       title: 'Checklist de Instagram que Atrae Clientes',
-      subtitle: 'Más de 30 elementos para transformar tu perfil',
+      subtitle: 'Transforma tu Instagram en una máquina de atraer nuevos clientes',
       progress: 'Progreso',
       completed: 'completo',
       categories: {
