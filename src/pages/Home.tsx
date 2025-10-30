@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Instagram } from 'lucide-react';
 import { LanguageSelector } from '@/components/shared/LanguageSelector';
+import logoAvaliagram from '@/assets/logo_branca_avaliagram.webp';
 import { WhatsAppButton } from '@/components/shared/WhatsAppButton';
 import { ChecklistPromo } from '@/components/shared/ChecklistPromo';
 import { UploadZone } from '@/components/avaliador/UploadZone';
@@ -60,7 +60,7 @@ export default function Home() {
       <div className="max-w-6xl mx-auto px-4 md:px-6 py-8 md:py-12">
         {/* Header */}
         <header className="text-center mb-8 md:mb-12">
-          <Instagram className="w-12 h-12 mx-auto mb-4 md:mb-6 text-white" />
+          <img src={logoAvaliagram} alt="Avaliagram Logo" className="w-32 h-auto mx-auto mb-4 md:mb-6" />
 
           <h1 className="text-4xl md:text-5xl font-bold text-gradient-primary mb-3 md:mb-4">
             {t.title}
