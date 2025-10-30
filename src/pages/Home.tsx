@@ -60,7 +60,7 @@ export default function Home() {
       <div className="max-w-6xl mx-auto px-4 md:px-6 py-8 md:py-12">
         {/* Header */}
         <header className="text-center mb-8 md:mb-12">
-          <img src={logoAvaliagram} alt="Avaliagram Logo" className="w-32 h-auto mx-auto mb-4 md:mb-6" />
+          <img src={logoAvaliagram} alt="Avaliagram Logo" className="w-60 h-auto mx-auto mb-4 md:mb-6" />
 
           <h1 className="text-4xl md:text-5xl font-bold text-gradient-primary mb-3 md:mb-4">
             {t.title}
