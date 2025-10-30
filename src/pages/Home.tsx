@@ -8,35 +8,31 @@ import { ImagePreview } from '@/components/avaliador/ImagePreview';
 import { AnalysisLoading } from '@/components/avaliador/AnalysisLoading';
 import { AnalysisResult } from '@/components/avaliador/AnalysisResult';
 import { useApp } from '@/context/AppContext';
-
 type ViewState = 'upload' | 'preview' | 'analyzing' | 'result';
-
 export default function Home() {
-  const { t } = useApp();
+  const {
+    t
+  } = useApp();
   const [viewState, setViewState] = useState<ViewState>('upload');
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
-
   const handleFileSelect = (file: File) => {
     const reader = new FileReader();
-    reader.onload = (e) => {
+    reader.onload = e => {
       setUploadedImage(e.target?.result as string);
       setViewState('preview');
     };
     reader.readAsDataURL(file);
   };
-
   const handleAnalyze = () => {
     setViewState('analyzing');
     setProgress(0);
   };
-
   const handleNewAnalysis = () => {
     setViewState('upload');
     setUploadedImage(null);
     setProgress(0);
   };
-
   const handleChangeImage = () => {
     setViewState('upload');
     setUploadedImage(null);
@@ -46,7 +42,7 @@ export default function Home() {
   useEffect(() => {
     if (viewState === 'analyzing') {
       const interval = setInterval(() => {
-        setProgress((prev) => {
+        setProgress(prev => {
           if (prev >= 100) {
             clearInterval(interval);
             setTimeout(() => setViewState('result'), 500);
@@ -55,13 +51,10 @@ export default function Home() {
           return prev + 2;
         });
       }, 100);
-
       return () => clearInterval(interval);
     }
   }, [viewState]);
-
-  return (
-    <div className="min-h-screen bg-gradient-app">
+  return <div className="min-h-screen bg-gradient-app">
       <LanguageSelector />
 
       <div className="max-w-6xl mx-auto px-4 md:px-6 py-8 md:py-12">
@@ -79,33 +72,18 @@ export default function Home() {
         </header>
 
         {/* Main Content */}
-        {viewState === 'upload' && (
-          <>
+        {viewState === 'upload' && <>
             <UploadZone onFileSelect={handleFileSelect} />
             <ChecklistPromo />
-          </>
-        )}
+          </>}
 
-        {viewState === 'preview' && uploadedImage && (
-          <ImagePreview
-            imageUrl={uploadedImage}
-            onChangeImage={handleChangeImage}
-            onAnalyze={handleAnalyze}
-          />
-        )}
+        {viewState === 'preview' && uploadedImage && <ImagePreview imageUrl={uploadedImage} onChangeImage={handleChangeImage} onAnalyze={handleAnalyze} />}
 
-        {viewState === 'analyzing' && uploadedImage && (
-          <AnalysisLoading
-            progress={progress}
-            imageUrl={uploadedImage}
-            onChangeImage={handleChangeImage}
-          />
-        )}
+        {viewState === 'analyzing' && uploadedImage && <AnalysisLoading progress={progress} imageUrl={uploadedImage} onChangeImage={handleChangeImage} />}
 
         {viewState === 'result' && <AnalysisResult onNewAnalysis={handleNewAnalysis} />}
       </div>
 
-      <WhatsAppButton />
-    </div>
-  );
+      
+    </div>;
 }
