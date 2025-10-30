@@ -60,10 +60,10 @@ export const UploadZone: React.FC<UploadZoneProps> = ({ onFileSelect }) => {
         </p>
 
         <div className="flex gap-2 flex-wrap justify-center">
-          <Badge variant="outline">PNG</Badge>
-          <Badge variant="outline">JPG</Badge>
-          <Badge variant="outline">JPEG</Badge>
-          <Badge variant="outline">{t.upload.maxSize}</Badge>
+          <Badge variant="outline" className="bg-white border-2 border-purple-400 text-purple-700 font-semibold">PNG</Badge>
+          <Badge variant="outline" className="bg-white border-2 border-pink-400 text-pink-700 font-semibold">JPG</Badge>
+          <Badge variant="outline" className="bg-white border-2 border-blue-400 text-blue-700 font-semibold">JPEG</Badge>
+          <Badge variant="outline" className="bg-white border-2 border-orange-400 text-orange-700 font-semibold">{t.upload.maxSize}</Badge>
         </div>
 
         <input
