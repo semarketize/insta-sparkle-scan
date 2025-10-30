@@ -21,13 +21,17 @@ export const LanguageSelector = () => {
   return (
     <div className="fixed top-6 right-6 z-50">
       <Select value={language} onValueChange={setLanguage}>
-        <SelectTrigger className="w-32 bg-white/95 backdrop-blur-md border-2 border-purple-200 shadow-lg">
+        <SelectTrigger className="w-32 bg-white border-2 border-purple-400 shadow-elegant hover:shadow-glow transition-smooth text-card-foreground font-semibold">
           <Globe className="w-4 h-4 mr-2 text-primary" />
           <SelectValue />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent className="bg-white border-2 border-purple-200 shadow-xl z-[100]">
           {languages.map((lang) => (
-            <SelectItem key={lang.value} value={lang.value}>
+            <SelectItem 
+              key={lang.value} 
+              value={lang.value}
+              className="cursor-pointer hover:bg-purple-50 focus:bg-purple-100 font-medium"
+            >
               {lang.label}
             </SelectItem>
           ))}
