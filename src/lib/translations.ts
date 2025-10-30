@@ -1,7 +1,7 @@
 export const translations = {
   "pt-BR": {
     title: 'Avaliador Inteligente de Perfil do Instagram',
-    subtitle: 'Receba uma análise profissional completa do seu perfil em segundos com IA',
+    subtitle: 'Receba uma análise profissional completa do seu perfil em segundos',
     
     upload: {
       title: 'Arraste sua screenshot aqui',
@@ -96,7 +96,7 @@ export const translations = {
   
   "en": {
     title: 'Instagram Profile Smart Evaluator',
-    subtitle: 'Get a complete professional analysis of your profile in seconds with AI',
+    subtitle: 'Get a complete professional analysis of your profile in seconds',
     
     upload: {
       title: 'Drag your screenshot here',
@@ -191,7 +191,7 @@ export const translations = {
   
   "es": {
     title: 'Evaluador Inteligente de Perfil de Instagram',
-    subtitle: 'Recibe un análisis profesional completo de tu perfil en segundos con IA',
+    subtitle: 'Recibe un análisis profesional completo de tu perfil en segundos',
     
     upload: {
       title: 'Arrastra tu captura aquí',
