@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Instagram } from 'lucide-react';
 import { LanguageSelector } from '@/components/shared/LanguageSelector';
 import { WhatsAppButton } from '@/components/shared/WhatsAppButton';
+import { ChecklistPromo } from '@/components/shared/ChecklistPromo';
 import { UploadZone } from '@/components/avaliador/UploadZone';
 import { ImagePreview } from '@/components/avaliador/ImagePreview';
 import { AnalysisLoading } from '@/components/avaliador/AnalysisLoading';
@@ -78,7 +79,12 @@ export default function Home() {
         </header>
 
         {/* Main Content */}
-        {viewState === 'upload' && <UploadZone onFileSelect={handleFileSelect} />}
+        {viewState === 'upload' && (
+          <>
+            <UploadZone onFileSelect={handleFileSelect} />
+            <ChecklistPromo />
+          </>
+        )}
 
         {viewState === 'preview' && uploadedImage && (
           <ImagePreview
