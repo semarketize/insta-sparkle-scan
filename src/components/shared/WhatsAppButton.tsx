@@ -3,7 +3,8 @@ import { motion } from 'framer-motion';
 
 export const WhatsAppButton = () => {
   const handleClick = () => {
-    window.open('https://wa.me/5575992794737', '_blank');
+    const message = encodeURIComponent('Acessei o Avaliagram e preciso de suporte');
+    window.open(`https://wa.me/5575992794737?text=${message}`, '_blank');
   };
 
   return (
