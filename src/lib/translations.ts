@@ -63,7 +63,7 @@ export const translations = {
     },
     
     checklist: {
-      title: 'Checklist do Instagram que Viral',
+      title: 'Checklist do Instagram que Atrai Clientes',
       subtitle: 'Mais de 30 itens para transformar seu perfil',
       progress: 'Progresso',
       completed: 'completo',
@@ -158,7 +158,7 @@ export const translations = {
     },
     
     checklist: {
-      title: 'Viral Instagram Checklist',
+      title: 'Checklist for Instagram that Attracts Clients',
       subtitle: 'Over 30 items to transform your profile',
       progress: 'Progress',
       completed: 'complete',
@@ -253,7 +253,7 @@ export const translations = {
     },
     
     checklist: {
-      title: 'Checklist del Instagram Viral',
+      title: 'Checklist de Instagram que Atrae Clientes',
       subtitle: 'Más de 30 elementos para transformar tu perfil',
       progress: 'Progreso',
       completed: 'completo',
