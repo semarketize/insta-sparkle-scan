@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -8,14 +8,17 @@ import { Coins, Image, History, TrendingUp } from 'lucide-react';
 import { UploadZone } from '@/components/avaliador/UploadZone';
 import { ImagePreview } from '@/components/avaliador/ImagePreview';
 import { AnalysisLoading } from '@/components/avaliador/AnalysisLoading';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
 
 type ViewState = 'upload' | 'preview' | 'analyzing';
 
 export default function Dashboard() {
-  const { coinsBalance, profile } = useApp();
+  const { coinsBalance, profile, refreshCoinsBalance } = useApp();
   const navigate = useNavigate();
   const [viewState, setViewState] = useState<ViewState>('upload');
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
+  const [progress, setProgress] = useState(0);
 
   const handleFileSelect = (file: File) => {
     const reader = new FileReader();
@@ -26,13 +29,68 @@ export default function Dashboard() {
     reader.readAsDataURL(file);
   };
 
-  const handleAnalyze = () => {
+  const handleAnalyze = async () => {
     if (coinsBalance < 1) {
+      toast.error('Você não tem coins suficientes!');
       navigate('/coins');
       return;
     }
+    
     setViewState('analyzing');
-    // Aqui será chamada a edge function futuramente
+    setProgress(0);
+  };
+
+  useEffect(() => {
+    if (viewState === 'analyzing' && uploadedImage) {
+      const interval = setInterval(() => {
+        setProgress(prev => {
+          if (prev >= 90) {
+            clearInterval(interval);
+            return 90;
+          }
+          return prev + 3;
+        });
+      }, 100);
+
+      if (progress >= 90) {
+        callAnalyzeFunction();
+      }
+
+      return () => clearInterval(interval);
+    }
+  }, [viewState, progress, uploadedImage]);
+
+  const callAnalyzeFunction = async () => {
+    try {
+      const { data, error } = await supabase.functions.invoke('analyze-profile', {
+        body: { imageBase64: uploadedImage },
+      });
+
+      if (error) {
+        if (error.message.includes('402')) {
+          toast.error('Você não tem coins suficientes!');
+          navigate('/coins');
+          return;
+        }
+        throw error;
+      }
+
+      setProgress(100);
+      await refreshCoinsBalance();
+      
+      toast.success(`Análise concluída! Você agora tem ${data.coins_remaining} coins`);
+      
+      setTimeout(() => {
+        navigate('/history');
+      }, 1500);
+
+    } catch (error) {
+      console.error('Erro na análise:', error);
+      toast.error('Erro ao processar análise. Tente novamente.');
+      setViewState('upload');
+      setUploadedImage(null);
+      setProgress(0);
+    }
   };
 
   const handleChangeImage = () => {
@@ -130,7 +188,7 @@ export default function Dashboard() {
                 )}
                 {viewState === 'analyzing' && uploadedImage && (
                   <AnalysisLoading 
-                    progress={50} 
+                    progress={progress} 
                     imageUrl={uploadedImage}
                     onChangeImage={handleChangeImage}
                   />

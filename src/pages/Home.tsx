@@ -8,9 +8,9 @@ import { ChecklistPromo } from '@/components/shared/ChecklistPromo';
 import { UploadZone } from '@/components/avaliador/UploadZone';
 import { ImagePreview } from '@/components/avaliador/ImagePreview';
 import { AnalysisLoading } from '@/components/avaliador/AnalysisLoading';
-import { AnalysisResult } from '@/components/avaliador/AnalysisResult';
+import { LockedResultModal } from '@/components/avaliador/LockedResultModal';
 
-type ViewState = 'upload' | 'preview' | 'analyzing' | 'result';
+type ViewState = 'upload' | 'preview' | 'analyzing' | 'locked';
 
 export default function Home() {
   const { user, t } = useApp();
@@ -18,13 +18,7 @@ export default function Home() {
   const [viewState, setViewState] = useState<ViewState>('upload');
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
-
-  // Redirect authenticated users to dashboard
-  useEffect(() => {
-    if (user) {
-      navigate('/dashboard');
-    }
-  }, [user, navigate]);
+  const [mockScore] = useState(Math.floor(Math.random() * 20) + 65);
   const handleFileSelect = (file: File) => {
     const reader = new FileReader();
     reader.onload = e => {
@@ -37,14 +31,10 @@ export default function Home() {
     setViewState('analyzing');
     setProgress(0);
   };
-  const handleNewAnalysis = () => {
-    setViewState('upload');
-    setUploadedImage(null);
-    setProgress(0);
-  };
   const handleChangeImage = () => {
     setViewState('upload');
     setUploadedImage(null);
+    setProgress(0);
   };
 
   // Simulate analysis progress
@@ -54,7 +44,13 @@ export default function Home() {
         setProgress(prev => {
           if (prev >= 100) {
             clearInterval(interval);
-            setTimeout(() => setViewState('result'), 500);
+            setTimeout(() => {
+              if (!user) {
+                setViewState('locked');
+              } else {
+                navigate('/dashboard');
+              }
+            }, 500);
             return 100;
           }
           return prev + 2;
@@ -62,7 +58,7 @@ export default function Home() {
       }, 100);
       return () => clearInterval(interval);
     }
-  }, [viewState]);
+  }, [viewState, user, navigate]);
   return <div className="min-h-screen bg-gradient-app">
       <LanguageSelector />
 
@@ -101,7 +97,7 @@ export default function Home() {
 
         {viewState === 'analyzing' && uploadedImage && <AnalysisLoading progress={progress} imageUrl={uploadedImage} onChangeImage={handleChangeImage} />}
 
-        {viewState === 'result' && <AnalysisResult onNewAnalysis={handleNewAnalysis} />}
+        {viewState === 'locked' && <LockedResultModal overallScore={mockScore} />}
       </div>
 
       <WhatsAppButton />

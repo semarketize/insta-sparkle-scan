@@ -1,1 +1,4 @@
 project_id = "uubmfithrshvwepnlqou"
+
+[functions.analyze-profile]
+verify_jwt = true

@@ -165,7 +165,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      process_analysis: {
+        Args: {
+          p_analysis_data: Json
+          p_overall_score: number
+          p_screenshot_url: string
+          p_user_id: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       transaction_type: "purchase" | "bonus" | "analysis" | "refund"

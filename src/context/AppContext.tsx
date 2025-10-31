@@ -137,7 +137,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         .single();
 
       if (error) throw error;
-      
+
       setProfile(data);
       setCoinsBalance(data.coins_balance);
     } catch (error) {
@@ -160,7 +160,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (error) throw error;
       setCoinsBalance(data.coins_balance);
     } catch (error) {
-      console.error('Error fetching coins balance:', error);
+      console.error('Error refreshing coins balance:', error);
     }
   };
 
