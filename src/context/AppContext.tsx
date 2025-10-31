@@ -1,6 +1,8 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { User, Session } from '@supabase/supabase-js';
 import { Language, translations } from '@/lib/translations';
 import { mockChecklistItems } from '@/lib/mockData';
+import { supabase } from '@/integrations/supabase/client';
 
 interface ChecklistItem {
   id: number;
@@ -11,6 +13,16 @@ interface ChecklistItem {
   importance: string;
   order: number;
   isCompleted?: boolean;
+}
+
+interface Profile {
+  id: string;
+  username: string;
+  full_name: string | null;
+  avatar_url: string | null;
+  coins_balance: number;
+  created_at: string;
+  updated_at: string;
 }
 
 interface AppContextType {
@@ -24,6 +36,13 @@ interface AppContextType {
     total: number;
     percentage: number;
   };
+  user: User | null;
+  session: Session | null;
+  profile: Profile | null;
+  coinsBalance: number;
+  isLoading: boolean;
+  refreshProfile: () => Promise<void>;
+  refreshCoinsBalance: () => Promise<void>;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -31,6 +50,11 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguage] = useState<Language>('pt-BR');
   const [checklistItems, setChecklistItems] = useState<ChecklistItem[]>([]);
+  const [user, setUser] = useState<User | null>(null);
+  const [session, setSession] = useState<Session | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [coinsBalance, setCoinsBalance] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
 
   // Load checklist from localStorage on mount
   useEffect(() => {
@@ -42,6 +66,38 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setChecklistItems(items);
       localStorage.setItem('checklistItems', JSON.stringify(items));
     }
+  }, []);
+
+  // Set up auth state listener
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        setSession(session);
+        setUser(session?.user ?? null);
+        
+        if (session?.user) {
+          setTimeout(() => {
+            refreshProfile();
+          }, 0);
+        } else {
+          setProfile(null);
+          setCoinsBalance(0);
+          setIsLoading(false);
+        }
+      }
+    );
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+      setUser(session?.user ?? null);
+      if (session?.user) {
+        refreshProfile();
+      } else {
+        setIsLoading(false);
+      }
+    });
+
+    return () => subscription.unsubscribe();
   }, []);
 
   // Load language from localStorage
@@ -66,6 +122,44 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     localStorage.setItem('checklistItems', JSON.stringify(updated));
   };
 
+  const refreshProfile = async () => {
+    if (!user) return;
+    
+    try {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', user.id)
+        .single();
+
+      if (error) throw error;
+      
+      setProfile(data);
+      setCoinsBalance(data.coins_balance);
+    } catch (error) {
+      console.error('Error fetching profile:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const refreshCoinsBalance = async () => {
+    if (!user) return;
+    
+    try {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('coins_balance')
+        .eq('id', user.id)
+        .single();
+
+      if (error) throw error;
+      setCoinsBalance(data.coins_balance);
+    } catch (error) {
+      console.error('Error fetching coins balance:', error);
+    }
+  };
+
   const checklistProgress = {
     completed: checklistItems.filter(item => item.isCompleted).length,
     total: checklistItems.length,
@@ -82,7 +176,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         t,
         checklistItems,
         toggleChecklistItem,
-        checklistProgress
+        checklistProgress,
+        user,
+        session,
+        profile,
+        coinsBalance,
+        isLoading,
+        refreshProfile,
+        refreshCoinsBalance
       }}
     >
       {children}

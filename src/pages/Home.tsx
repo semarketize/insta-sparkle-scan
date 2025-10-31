@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useApp } from '@/context/AppContext';
 import { LanguageSelector } from '@/components/shared/LanguageSelector';
 import logoAvaliagram from '@/assets/logo_branca_avaliagram.webp';
 import { WhatsAppButton } from '@/components/shared/WhatsAppButton';
@@ -7,15 +9,22 @@ import { UploadZone } from '@/components/avaliador/UploadZone';
 import { ImagePreview } from '@/components/avaliador/ImagePreview';
 import { AnalysisLoading } from '@/components/avaliador/AnalysisLoading';
 import { AnalysisResult } from '@/components/avaliador/AnalysisResult';
-import { useApp } from '@/context/AppContext';
+
 type ViewState = 'upload' | 'preview' | 'analyzing' | 'result';
+
 export default function Home() {
-  const {
-    t
-  } = useApp();
+  const { user, t } = useApp();
+  const navigate = useNavigate();
   const [viewState, setViewState] = useState<ViewState>('upload');
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
+
+  // Redirect authenticated users to dashboard
+  useEffect(() => {
+    if (user) {
+      navigate('/dashboard');
+    }
+  }, [user, navigate]);
   const handleFileSelect = (file: File) => {
     const reader = new FileReader();
     reader.onload = e => {
@@ -66,9 +75,20 @@ export default function Home() {
             {t.title}
           </h1>
 
-          <p className="text-gray-300 text-base md:text-lg max-w-3xl mx-auto">
+          <p className="text-gray-300 text-base md:text-lg max-w-3xl mx-auto mb-6">
             {t.subtitle}
           </p>
+          
+          {!user && (
+            <div className="flex gap-4 justify-center">
+              <button
+                onClick={() => navigate('/auth')}
+                className="bg-white text-primary px-8 py-3 rounded-full font-bold hover:scale-105 transition-transform"
+              >
+                Começar Agora
+              </button>
+            </div>
+          )}
         </header>
 
         {/* Main Content */}
