@@ -123,13 +123,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const refreshProfile = async () => {
-    if (!user) return;
+    const currentUser = user || (await supabase.auth.getUser()).data.user;
+    if (!currentUser) {
+      setIsLoading(false);
+      return;
+    }
     
     try {
       const { data, error } = await supabase
         .from('profiles')
         .select('*')
-        .eq('id', user.id)
+        .eq('id', currentUser.id)
         .single();
 
       if (error) throw error;
