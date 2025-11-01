@@ -52,8 +52,9 @@ serve(async (req) => {
     if (profile.coins_balance < 1) {
       return new Response(JSON.stringify({ 
         error: 'Coins insuficientes',
-        message: 'Você precisa de pelo menos 1 coin para fazer uma avaliação',
-        coins_balance: profile.coins_balance
+        message: 'Você precisa comprar coins para fazer avaliações',
+        coins_balance: profile.coins_balance,
+        redirect: '/coins'
       }), {
         status: 402,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },

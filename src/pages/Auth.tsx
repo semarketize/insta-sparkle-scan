@@ -28,10 +28,10 @@ export default function Auth() {
             className="h-16 mx-auto mb-4"
           />
           <h1 className="text-3xl font-bold text-white mb-2">
-            Bem-vindo ao Avaliagram
+            Bem-vindo ao <span className="text-white">Avaliagram</span>
           </h1>
           <p className="text-white/90">
-            Avalie seu perfil e melhore sua presença online
+            Crie sua conta para começar a usar
           </p>
         </div>
 

@@ -2,8 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '@/context/AppContext';
 import { LanguageSelector } from '@/components/shared/LanguageSelector';
-import logoAvaliagram from '@/assets/logo_branca_avaliagram.webp';
 import { WhatsAppButton } from '@/components/shared/WhatsAppButton';
+import { Header } from '@/components/shared/Header';
 import { UploadZone } from '@/components/avaliador/UploadZone';
 import { ImagePreview } from '@/components/avaliador/ImagePreview';
 import { AnalysisLoading } from '@/components/avaliador/AnalysisLoading';
@@ -75,21 +75,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-app">
       <LanguageSelector />
-
-      {/* Header */}
-      <header className="max-w-7xl mx-auto px-4 py-6 flex items-center justify-between">
-        <img src={logoAvaliagram} alt="Avaliagram Logo" className="h-12 md:h-16" />
-        
-        {user ? (
-          <Button onClick={() => navigate('/dashboard')} variant="outline">
-            Meu Painel
-          </Button>
-        ) : (
-          <Button onClick={() => navigate('/auth')} className="bg-gradient-button text-primary-foreground">
-            Entrar
-          </Button>
-        )}
-      </header>
+      <Header onStartEvaluation={handleStartEvaluation} />
 
       {/* Landing Page Sections */}
       {viewState === 'landing' && (
@@ -123,7 +109,7 @@ export default function Home() {
                   Para salvar suas análises e acompanhar seu progresso
                 </p>
                 <Button onClick={() => navigate('/auth')} className="bg-gradient-button text-primary-foreground">
-                  Criar Conta Grátis (Ganhe 3 Análises)
+                  Criar Conta
                 </Button>
               </div>
             )}

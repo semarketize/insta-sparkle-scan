@@ -1,4 +1,4 @@
-import { Lock, Gift } from 'lucide-react';
+import { Lock, ShoppingCart } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
@@ -13,20 +13,20 @@ export const LockedResultModal: React.FC<LockedResultModalProps> = ({ overallSco
   const navigate = useNavigate();
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-md p-4">
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
       >
-        <Card className="max-w-md w-full">
+        <Card className="max-w-md w-full shadow-2xl">
           <CardHeader className="text-center">
-            <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full flex items-center justify-center">
+            <div className="w-16 h-16 mx-auto mb-4 bg-gradient-button rounded-full flex items-center justify-center">
               <Lock className="w-8 h-8 text-white" />
             </div>
-            <h2 className="text-2xl font-bold mb-2">🎉 Seu perfil foi analisado!</h2>
+            <h2 className="text-2xl font-bold mb-2">🔒 Resultado Pronto!</h2>
             <p className="text-muted-foreground">
-              Sua pontuação geral está abaixo, mas você precisa criar uma conta para ver a análise completa
+              Sua análise está completa, mas você precisa de coins para visualizar o resultado completo
             </p>
           </CardHeader>
           
@@ -35,13 +35,25 @@ export const LockedResultModal: React.FC<LockedResultModalProps> = ({ overallSco
               <ScoreCircle score={overallScore} />
             </div>
 
-            <div className="bg-gradient-to-r from-purple-100 to-pink-100 dark:from-purple-900/20 dark:to-pink-900/20 rounded-lg p-4 text-center">
-              <p className="font-semibold text-lg mb-2">Para ver a análise completa:</p>
-              <ul className="text-sm space-y-1 text-muted-foreground">
-                <li>✓ Feedback detalhado de cada categoria</li>
-                <li>✓ Ações prioritárias personalizadas</li>
-                <li>✓ Histórico de todas as análises</li>
-                <li>✓ Comparações ao longo do tempo</li>
+            <div className="bg-gradient-to-r from-primary/10 to-primary/5 rounded-lg p-4 border border-primary/20">
+              <p className="font-semibold text-lg mb-3 text-center">O que está incluso na análise:</p>
+              <ul className="space-y-2 text-sm">
+                <li className="flex items-start gap-2">
+                  <span className="text-primary font-bold">✓</span>
+                  <span>Análise completa de 8 categorias do seu perfil</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary font-bold">✓</span>
+                  <span>Feedback personalizado e acionável</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary font-bold">✓</span>
+                  <span>Ações prioritárias ranqueadas por impacto</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary font-bold">✓</span>
+                  <span>Histórico salvo permanentemente</span>
+                </li>
               </ul>
             </div>
 
@@ -49,10 +61,10 @@ export const LockedResultModal: React.FC<LockedResultModalProps> = ({ overallSco
               <Button 
                 size="lg" 
                 className="w-full bg-gradient-button text-white"
-                onClick={() => navigate('/auth')}
+                onClick={() => navigate('/coins')}
               >
-                <Gift className="mr-2 h-5 w-5" />
-                Criar Conta Grátis (Ganhe 3 Análises)
+                <ShoppingCart className="mr-2 h-5 w-5" />
+                Ver Planos de Coins
               </Button>
 
               <Button 
@@ -64,6 +76,10 @@ export const LockedResultModal: React.FC<LockedResultModalProps> = ({ overallSco
                 Já tem conta? Fazer Login
               </Button>
             </div>
+
+            <p className="text-xs text-center text-muted-foreground">
+              💎 Cada análise custa apenas 1 coin
+            </p>
           </CardContent>
         </Card>
       </motion.div>

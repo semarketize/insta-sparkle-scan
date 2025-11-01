@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Header } from '@/components/shared/Header';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -8,10 +9,11 @@ import { Coins, Image, History, TrendingUp } from 'lucide-react';
 import { UploadZone } from '@/components/avaliador/UploadZone';
 import { ImagePreview } from '@/components/avaliador/ImagePreview';
 import { AnalysisLoading } from '@/components/avaliador/AnalysisLoading';
+import { LockedResultModal } from '@/components/avaliador/LockedResultModal';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
-type ViewState = 'upload' | 'preview' | 'analyzing';
+type ViewState = 'upload' | 'preview' | 'analyzing' | 'locked';
 
 export default function Dashboard() {
   const { coinsBalance, profile, refreshCoinsBalance } = useApp();
@@ -19,6 +21,7 @@ export default function Dashboard() {
   const [viewState, setViewState] = useState<ViewState>('upload');
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
+  const [mockScore] = useState(Math.floor(Math.random() * 20) + 65);
 
   const handleFileSelect = (file: File) => {
     const reader = new FileReader();
@@ -31,8 +34,8 @@ export default function Dashboard() {
 
   const handleAnalyze = async () => {
     if (coinsBalance < 1) {
-      toast.error('Você não tem coins suficientes!');
-      navigate('/coins');
+      toast.error('Você precisa de coins para fazer análises!');
+      setViewState('locked');
       return;
     }
     
@@ -67,9 +70,13 @@ export default function Dashboard() {
       });
 
       if (error) {
-        if (error.message.includes('402')) {
+        const errorMessage = typeof error === 'object' && error !== null && 'message' in error 
+          ? String(error.message) 
+          : String(error);
+          
+        if (errorMessage.includes('402') || errorMessage.includes('Coins insuficientes')) {
           toast.error('Você não tem coins suficientes!');
-          navigate('/coins');
+          setViewState('locked');
           return;
         }
         throw error;
@@ -100,6 +107,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Header />
       <DashboardHeader />
       
       <div className="container mx-auto px-4 py-8">
@@ -197,6 +205,8 @@ export default function Dashboard() {
             )}
           </CardContent>
         </Card>
+        
+        {viewState === 'locked' && <LockedResultModal overallScore={mockScore} />}
       </div>
     </div>
   );
