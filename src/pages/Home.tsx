@@ -1,4 +1,3 @@
-import { LanguageSelector } from '@/components/shared/LanguageSelector';
 import { WhatsAppButton } from '@/components/shared/WhatsAppButton';
 import { Header } from '@/components/shared/Header';
 import { HeroSection } from '@/components/landing/HeroSection';
@@ -12,7 +11,6 @@ import { PricingCard } from '@/components/coins/PricingCard';
 export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-app">
-      <LanguageSelector />
       <Header />
       <HeroSection />
       <BenefitsSection />
