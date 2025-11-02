@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
+import { useApp } from '@/context/AppContext';
 import { UploadZone } from '@/components/avaliador/UploadZone';
 import { ImagePreview } from '@/components/avaliador/ImagePreview';
 import { AnalysisLoading } from '@/components/avaliador/AnalysisLoading';
@@ -9,6 +10,7 @@ import { LockedResultModal } from '@/components/avaliador/LockedResultModal';
 type ViewState = 'initial' | 'upload' | 'preview' | 'analyzing' | 'locked';
 
 export const HeroSection = () => {
+  const { t } = useApp();
   const [viewState, setViewState] = useState<ViewState>('initial');
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
@@ -64,13 +66,25 @@ export const HeroSection = () => {
             className="text-center"
           >
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-              Descubra os Ajustes{' '}
-              <span className="text-gradient-primary">"Invisíveis"</span>
-              {' '}que vão fazer o seu Instagram atrair 10x mais clientes
+              {t.hero.headline.includes('"Invisíveis"') ? (
+                <>
+                  {t.hero.headline.split('"Invisíveis"')[0]}
+                  <span className="text-gradient-primary">"Invisíveis"</span>
+                  {t.hero.headline.split('"Invisíveis"')[1]}
+                </>
+              ) : t.hero.headline.includes('"Invisible"') ? (
+                <>
+                  {t.hero.headline.split('"Invisible"')[0]}
+                  <span className="text-gradient-primary">"Invisible"</span>
+                  {t.hero.headline.split('"Invisible"')[1]}
+                </>
+              ) : (
+                t.hero.headline
+              )}
             </h1>
 
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-12">
-              Receba uma análise profissional do seu perfil em segundos e descubra exatamente o que está impedindo você de conquistar mais clientes pelo Instagram
+              {t.hero.description}
             </p>
 
             <div className="max-w-2xl mx-auto mb-8">
@@ -80,15 +94,15 @@ export const HeroSection = () => {
             <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <span className="text-2xl">⚡</span>
-                <span>Análise em 30 segundos</span>
+                <span>{t.hero.benefits.fast}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-2xl">🎯</span>
-                <span>100% Personalizada</span>
+                <span>{t.hero.benefits.personalized}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-2xl">🔒</span>
-                <span>Dados Seguros</span>
+                <span>{t.hero.benefits.secure}</span>
               </div>
             </div>
           </motion.div>
@@ -98,10 +112,22 @@ export const HeroSection = () => {
           <div className="space-y-8">
             <div className="text-center">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                Faça Upload do Seu <span className="text-gradient-primary">Perfil</span>
+                {t.hero.uploadTitle.includes('Perfil') ? (
+                  <>
+                    Faça Upload do Seu <span className="text-gradient-primary">Perfil</span>
+                  </>
+                ) : t.hero.uploadTitle.includes('Profile') ? (
+                  <>
+                    Upload Your <span className="text-gradient-primary">Profile</span>
+                  </>
+                ) : (
+                  <>
+                    Sube Tu <span className="text-gradient-primary">Perfil</span>
+                  </>
+                )}
               </h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Faça o upload de uma screenshot do seu perfil do Instagram
+                {t.hero.uploadDescription}
               </p>
             </div>
             <UploadZone onFileSelect={handleFileSelect} />

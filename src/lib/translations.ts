@@ -3,6 +3,156 @@ export const translations = {
     title: 'Avaliador Inteligente de Perfil do Instagram',
     subtitle: 'Receba uma análise profissional completa do seu perfil em segundos',
     
+    header: {
+      login: 'Entrar'
+    },
+    
+    hero: {
+      headline: 'Descubra os Ajustes "Invisíveis" que vão fazer o seu Instagram atrair 10x mais clientes',
+      description: 'Receba uma análise profissional do seu perfil em segundos e descubra exatamente o que está impedindo você de conquistar mais clientes pelo Instagram',
+      uploadTitle: 'Faça Upload do Seu Perfil',
+      uploadDescription: 'Faça o upload de uma screenshot do seu perfil do Instagram',
+      benefits: {
+        fast: 'Análise em 30 segundos',
+        personalized: '100% Personalizada',
+        secure: 'Dados Seguros'
+      }
+    },
+    
+    benefits: {
+      title: 'Por que usar o Avaliagram?',
+      items: [
+        {
+          title: 'Análise Profissional',
+          description: 'Avaliação completa do seu perfil baseada em dados e melhores práticas'
+        },
+        {
+          title: 'Resultados Rápidos',
+          description: 'Receba feedback instantâneo sobre o que melhorar'
+        },
+        {
+          title: 'Ações Priorizadas',
+          description: 'Saiba exatamente por onde começar para ter resultados'
+        },
+        {
+          title: 'Fácil de Usar',
+          description: 'Basta fazer upload de uma captura de tela'
+        },
+        {
+          title: 'Histórico Completo',
+          description: 'Acompanhe sua evolução ao longo do tempo'
+        },
+        {
+          title: 'Suporte Especializado',
+          description: 'Tire dúvidas e receba ajuda quando precisar'
+        }
+      ]
+    },
+    
+    howItWorks: {
+      title: 'Como Funciona',
+      steps: [
+        {
+          title: 'Faça Upload',
+          description: 'Tire uma captura de tela do seu perfil do Instagram'
+        },
+        {
+          title: 'Análise Automática',
+          description: 'Nossa IA analisa cada elemento do seu perfil'
+        },
+        {
+          title: 'Receba Feedback',
+          description: 'Veja pontuação e ações prioritárias para melhorar'
+        }
+      ]
+    },
+    
+    socialProof: {
+      title: 'Resultados Comprovados',
+      stats: {
+        analyses: 'Análises Realizadas',
+        avgScore: 'Pontuação Média',
+        satisfaction: 'Satisfação'
+      },
+      testimonials: [
+        {
+          name: 'Maria Silva',
+          role: 'Coach de Carreira',
+          text: 'Incrível! Segui as recomendações e meu perfil teve 3x mais visitas em uma semana.'
+        },
+        {
+          name: 'João Santos',
+          role: 'Consultor de Marketing',
+          text: 'Ferramenta essencial para quem quer profissionalizar seu Instagram. Muito completa!'
+        },
+        {
+          name: 'Ana Costa',
+          role: 'Designer',
+          text: 'As análises são muito detalhadas e práticas. Valeu cada centavo!'
+        }
+      ]
+    },
+    
+    pricing: {
+      title: 'Escolha Seu Plano',
+      description: 'Invista no crescimento do seu Instagram com análises profissionais',
+      features: {
+        analyses: 'Análises Completas',
+        reports: 'Relatórios Detalhados',
+        emailSupport: 'Suporte por Email',
+        prioritySupport: 'Suporte Prioritário',
+        vipSupport: 'Suporte VIP 24/7',
+        checklist: 'Acesso ao Checklist',
+        updates: 'Atualizações Mensais',
+        consulting: 'Consultoria Mensal',
+        unlimited: 'Análises Ilimitadas'
+      },
+      discount: 'de desconto',
+      comingSoon: 'Em Breve',
+      securePayment: 'Pagamento seguro disponível em breve',
+      popular: 'MAIS POPULAR'
+    },
+    
+    guarantee: {
+      title: 'Garantia e Segurança',
+      items: [
+        {
+          title: 'Satisfação Garantida',
+          description: '7 dias de garantia ou seu dinheiro de volta'
+        },
+        {
+          title: 'Dados Protegidos',
+          description: 'Suas informações são 100% seguras e privadas'
+        },
+        {
+          title: 'Suporte Dedicado',
+          description: 'Estamos aqui para ajudar você em cada passo'
+        }
+      ]
+    },
+    
+    faq: {
+      title: 'Perguntas Frequentes',
+      items: [
+        {
+          question: 'Como funciona a análise?',
+          answer: 'Basta fazer upload de uma captura de tela do seu perfil do Instagram. Nossa IA analisa todos os elementos e fornece um relatório completo com pontuação e recomendações.'
+        },
+        {
+          question: 'Quanto tempo leva a análise?',
+          answer: 'A análise é instantânea! Em menos de 30 segundos você recebe o resultado completo.'
+        },
+        {
+          question: 'Preciso ter muitos seguidores?',
+          answer: 'Não! O Avaliagram funciona para perfis de qualquer tamanho. As recomendações são personalizadas para o seu estágio.'
+        },
+        {
+          question: 'Posso analisar mais de um perfil?',
+          answer: 'Sim! Você pode analisar quantos perfis quiser, desde que tenha coins disponíveis.'
+        }
+      ]
+    },
+    
     upload: {
       title: 'Arraste sua screenshot aqui',
       subtitle: 'ou clique para selecionar do seu dispositivo',
@@ -98,6 +248,156 @@ export const translations = {
     title: 'Instagram Profile Smart Evaluator',
     subtitle: 'Get a complete professional analysis of your profile in seconds',
     
+    header: {
+      login: 'Login'
+    },
+    
+    hero: {
+      headline: 'Discover the "Invisible" Adjustments that will make your Instagram attract 10x more clients',
+      description: 'Get a professional analysis of your profile in seconds and discover exactly what is preventing you from attracting more clients on Instagram',
+      uploadTitle: 'Upload Your Profile',
+      uploadDescription: 'Upload a screenshot of your Instagram profile',
+      benefits: {
+        fast: 'Analysis in 30 seconds',
+        personalized: '100% Personalized',
+        secure: 'Secure Data'
+      }
+    },
+    
+    benefits: {
+      title: 'Why use Avaliagram?',
+      items: [
+        {
+          title: 'Professional Analysis',
+          description: 'Complete evaluation of your profile based on data and best practices'
+        },
+        {
+          title: 'Fast Results',
+          description: 'Receive instant feedback on what to improve'
+        },
+        {
+          title: 'Prioritized Actions',
+          description: 'Know exactly where to start for results'
+        },
+        {
+          title: 'Easy to Use',
+          description: 'Just upload a screenshot'
+        },
+        {
+          title: 'Complete History',
+          description: 'Track your evolution over time'
+        },
+        {
+          title: 'Specialized Support',
+          description: 'Ask questions and get help when needed'
+        }
+      ]
+    },
+    
+    howItWorks: {
+      title: 'How It Works',
+      steps: [
+        {
+          title: 'Upload',
+          description: 'Take a screenshot of your Instagram profile'
+        },
+        {
+          title: 'Automatic Analysis',
+          description: 'Our AI analyzes every element of your profile'
+        },
+        {
+          title: 'Receive Feedback',
+          description: 'See score and priority actions to improve'
+        }
+      ]
+    },
+    
+    socialProof: {
+      title: 'Proven Results',
+      stats: {
+        analyses: 'Analyses Performed',
+        avgScore: 'Average Score',
+        satisfaction: 'Satisfaction'
+      },
+      testimonials: [
+        {
+          name: 'Maria Silva',
+          role: 'Career Coach',
+          text: 'Amazing! I followed the recommendations and my profile had 3x more visits in a week.'
+        },
+        {
+          name: 'João Santos',
+          role: 'Marketing Consultant',
+          text: 'Essential tool for those who want to professionalize their Instagram. Very complete!'
+        },
+        {
+          name: 'Ana Costa',
+          role: 'Designer',
+          text: 'The analyses are very detailed and practical. Worth every penny!'
+        }
+      ]
+    },
+    
+    pricing: {
+      title: 'Choose Your Plan',
+      description: 'Invest in your Instagram growth with professional analyses',
+      features: {
+        analyses: 'Complete Analyses',
+        reports: 'Detailed Reports',
+        emailSupport: 'Email Support',
+        prioritySupport: 'Priority Support',
+        vipSupport: 'VIP Support 24/7',
+        checklist: 'Checklist Access',
+        updates: 'Monthly Updates',
+        consulting: 'Monthly Consulting',
+        unlimited: 'Unlimited Analyses'
+      },
+      discount: 'discount',
+      comingSoon: 'Coming Soon',
+      securePayment: 'Secure payment available soon',
+      popular: 'MOST POPULAR'
+    },
+    
+    guarantee: {
+      title: 'Guarantee and Security',
+      items: [
+        {
+          title: 'Satisfaction Guaranteed',
+          description: '7-day guarantee or your money back'
+        },
+        {
+          title: 'Protected Data',
+          description: 'Your information is 100% safe and private'
+        },
+        {
+          title: 'Dedicated Support',
+          description: 'We are here to help you every step of the way'
+        }
+      ]
+    },
+    
+    faq: {
+      title: 'Frequently Asked Questions',
+      items: [
+        {
+          question: 'How does the analysis work?',
+          answer: 'Just upload a screenshot of your Instagram profile. Our AI analyzes all elements and provides a complete report with score and recommendations.'
+        },
+        {
+          question: 'How long does the analysis take?',
+          answer: 'The analysis is instant! In less than 30 seconds you receive the complete result.'
+        },
+        {
+          question: 'Do I need to have many followers?',
+          answer: 'No! Avaliagram works for profiles of any size. Recommendations are personalized for your stage.'
+        },
+        {
+          question: 'Can I analyze more than one profile?',
+          answer: 'Yes! You can analyze as many profiles as you want, as long as you have coins available.'
+        }
+      ]
+    },
+    
     upload: {
       title: 'Drag your screenshot here',
       subtitle: 'or click to select from your device',
@@ -192,6 +492,156 @@ export const translations = {
   "es": {
     title: 'Evaluador Inteligente de Perfil de Instagram',
     subtitle: 'Recibe un análisis profesional completo de tu perfil en segundos',
+    
+    header: {
+      login: 'Entrar'
+    },
+    
+    hero: {
+      headline: 'Descubre los Ajustes "Invisibles" que harán que tu Instagram atraiga 10x más clientes',
+      description: 'Recibe un análisis profesional de tu perfil en segundos y descubre exactamente qué te impide atraer más clientes en Instagram',
+      uploadTitle: 'Sube Tu Perfil',
+      uploadDescription: 'Sube una captura de pantalla de tu perfil de Instagram',
+      benefits: {
+        fast: 'Análisis en 30 segundos',
+        personalized: '100% Personalizado',
+        secure: 'Datos Seguros'
+      }
+    },
+    
+    benefits: {
+      title: '¿Por qué usar Avaliagram?',
+      items: [
+        {
+          title: 'Análisis Profesional',
+          description: 'Evaluación completa de tu perfil basada en datos y mejores prácticas'
+        },
+        {
+          title: 'Resultados Rápidos',
+          description: 'Recibe retroalimentación instantánea sobre qué mejorar'
+        },
+        {
+          title: 'Acciones Priorizadas',
+          description: 'Sabe exactamente por dónde empezar para obtener resultados'
+        },
+        {
+          title: 'Fácil de Usar',
+          description: 'Solo sube una captura de pantalla'
+        },
+        {
+          title: 'Historial Completo',
+          description: 'Sigue tu evolución a lo largo del tiempo'
+        },
+        {
+          title: 'Soporte Especializado',
+          description: 'Haz preguntas y recibe ayuda cuando la necesites'
+        }
+      ]
+    },
+    
+    howItWorks: {
+      title: 'Cómo Funciona',
+      steps: [
+        {
+          title: 'Sube',
+          description: 'Toma una captura de pantalla de tu perfil de Instagram'
+        },
+        {
+          title: 'Análisis Automático',
+          description: 'Nuestra IA analiza cada elemento de tu perfil'
+        },
+        {
+          title: 'Recibe Retroalimentación',
+          description: 'Ve puntuación y acciones prioritarias para mejorar'
+        }
+      ]
+    },
+    
+    socialProof: {
+      title: 'Resultados Comprobados',
+      stats: {
+        analyses: 'Análisis Realizados',
+        avgScore: 'Puntuación Media',
+        satisfaction: 'Satisfacción'
+      },
+      testimonials: [
+        {
+          name: 'María Silva',
+          role: 'Coach de Carrera',
+          text: '¡Increíble! Seguí las recomendaciones y mi perfil tuvo 3x más visitas en una semana.'
+        },
+        {
+          name: 'João Santos',
+          role: 'Consultor de Marketing',
+          text: 'Herramienta esencial para quien quiere profesionalizar su Instagram. ¡Muy completa!'
+        },
+        {
+          name: 'Ana Costa',
+          role: 'Diseñadora',
+          text: '¡Los análisis son muy detallados y prácticos. Valió cada centavo!'
+        }
+      ]
+    },
+    
+    pricing: {
+      title: 'Elige Tu Plan',
+      description: 'Invierte en el crecimiento de tu Instagram con análisis profesionales',
+      features: {
+        analyses: 'Análisis Completos',
+        reports: 'Informes Detallados',
+        emailSupport: 'Soporte por Email',
+        prioritySupport: 'Soporte Prioritario',
+        vipSupport: 'Soporte VIP 24/7',
+        checklist: 'Acceso al Checklist',
+        updates: 'Actualizaciones Mensuales',
+        consulting: 'Consultoría Mensual',
+        unlimited: 'Análisis Ilimitados'
+      },
+      discount: 'de descuento',
+      comingSoon: 'Próximamente',
+      securePayment: 'Pago seguro disponible pronto',
+      popular: 'MÁS POPULAR'
+    },
+    
+    guarantee: {
+      title: 'Garantía y Seguridad',
+      items: [
+        {
+          title: 'Satisfacción Garantizada',
+          description: '7 días de garantía o tu dinero de vuelta'
+        },
+        {
+          title: 'Datos Protegidos',
+          description: 'Tu información es 100% segura y privada'
+        },
+        {
+          title: 'Soporte Dedicado',
+          description: 'Estamos aquí para ayudarte en cada paso'
+        }
+      ]
+    },
+    
+    faq: {
+      title: 'Preguntas Frecuentes',
+      items: [
+        {
+          question: '¿Cómo funciona el análisis?',
+          answer: 'Solo sube una captura de pantalla de tu perfil de Instagram. Nuestra IA analiza todos los elementos y proporciona un informe completo con puntuación y recomendaciones.'
+        },
+        {
+          question: '¿Cuánto tiempo tarda el análisis?',
+          answer: '¡El análisis es instantáneo! En menos de 30 segundos recibes el resultado completo.'
+        },
+        {
+          question: '¿Necesito tener muchos seguidores?',
+          answer: '¡No! Avaliagram funciona para perfiles de cualquier tamaño. Las recomendaciones son personalizadas para tu etapa.'
+        },
+        {
+          question: '¿Puedo analizar más de un perfil?',
+          answer: '¡Sí! Puedes analizar tantos perfiles como quieras, siempre que tengas coins disponibles.'
+        }
+      ]
+    },
     
     upload: {
       title: 'Arrastra tu captura aquí',

@@ -57,7 +57,7 @@ export const Header = () => {
               onClick={() => navigate('/auth')}
               className="font-semibold"
             >
-              Entrar
+              {language === 'pt-BR' ? 'Entrar' : language === 'en' ? 'Login' : 'Entrar'}
             </Button>
           </div>
         </div>
