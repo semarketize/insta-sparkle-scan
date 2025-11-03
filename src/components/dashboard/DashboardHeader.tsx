@@ -1,11 +1,12 @@
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Coins, LogOut, User } from 'lucide-react';
+import { Coins, LogOut, User, Globe, LayoutDashboard, CheckSquare } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
 import logo from '@/assets/logo_branca_avaliagram.webp';
+import { Language } from '@/lib/translations';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,10 +14,19 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
 } from '@/components/ui/dropdown-menu';
 
+const languages = [
+  { value: 'pt-BR' as Language, label: '🇧🇷 Português', flag: '🇧🇷' },
+  { value: 'en' as Language, label: '🇺🇸 English', flag: '🇺🇸' },
+  { value: 'es' as Language, label: '🇪🇸 Español', flag: '🇪🇸' },
+];
+
 export const DashboardHeader = () => {
-  const { profile, coinsBalance } = useApp();
+  const { profile, coinsBalance, language, setLanguage } = useApp();
   const { signOut } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -65,19 +75,44 @@ export const DashboardHeader = () => {
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => navigate('/dashboard')}>
+              <LayoutDashboard className="mr-2 h-4 w-4" />
               Dashboard
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => navigate('/history')}>
-              Histórico
+            <DropdownMenuItem onClick={() => navigate('/checklist')}>
+              <CheckSquare className="mr-2 h-4 w-4" />
+              Checklist
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => navigate('/profile')}>
               <User className="mr-2 h-4 w-4" />
               Perfil
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => navigate('/coins')}>
+            <DropdownMenuItem onClick={() => {
+              navigate('/#precos');
+              setTimeout(() => {
+                document.getElementById('precos')?.scrollIntoView({ behavior: 'smooth' });
+              }, 100);
+            }}>
               <Coins className="mr-2 h-4 w-4" />
               Comprar Coins
             </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger>
+                <Globe className="mr-2 h-4 w-4" />
+                Idioma
+              </DropdownMenuSubTrigger>
+              <DropdownMenuSubContent>
+                {languages.map((lang) => (
+                  <DropdownMenuItem 
+                    key={lang.value} 
+                    onClick={() => setLanguage(lang.value)}
+                    className={language === lang.value ? 'bg-primary/10' : ''}
+                  >
+                    {lang.label}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleSignOut}>
               <LogOut className="mr-2 h-4 w-4" />

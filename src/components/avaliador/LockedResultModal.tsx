@@ -64,7 +64,12 @@ export const LockedResultModal: React.FC<LockedResultModalProps> = ({ overallSco
               <Button 
                 size="default"
                 className="w-full bg-gradient-button text-white h-11"
-                onClick={() => navigate('/coins')}
+                onClick={() => {
+                  navigate('/#precos');
+                  setTimeout(() => {
+                    document.getElementById('precos')?.scrollIntoView({ behavior: 'smooth' });
+                  }, 100);
+                }}
               >
                 <ShoppingCart className="mr-2 h-4 w-4" />
                 Ver Planos de Coins

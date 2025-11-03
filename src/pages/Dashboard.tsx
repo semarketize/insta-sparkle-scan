@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
-import { Header } from '@/components/shared/Header';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
+import { RecentAnalysesSection } from '@/components/dashboard/RecentAnalysesSection';
+import { ChecklistSection } from '@/components/dashboard/ChecklistSection';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useApp } from '@/context/AppContext';
 import { useNavigate } from 'react-router-dom';
-import { Coins, Image, History, TrendingUp } from 'lucide-react';
+import { Image } from 'lucide-react';
 import { UploadZone } from '@/components/avaliador/UploadZone';
 import { ImagePreview } from '@/components/avaliador/ImagePreview';
 import { AnalysisLoading } from '@/components/avaliador/AnalysisLoading';
@@ -107,81 +108,51 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
       <DashboardHeader />
       
-      <div className="container mx-auto px-4 py-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">
+      <div className="container mx-auto px-4 py-8 space-y-8">
+        {/* Welcome Section */}
+        <div className="mb-6">
+          <h1 className="text-3xl md:text-4xl font-bold mb-2">
             Olá, {profile?.full_name || profile?.username}! 👋
           </h1>
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground text-lg">
             Você tem <span className="font-bold text-primary">{coinsBalance} coins</span> disponíveis
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Coins Disponíveis</CardTitle>
-              <Coins className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{coinsBalance}</div>
-              <p className="text-xs text-muted-foreground">
-                {coinsBalance === 0 ? 'Compre mais coins para continuar' : `${coinsBalance} avaliações disponíveis`}
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="cursor-pointer hover:shadow-lg transition-shadow" onClick={() => navigate('/history')}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Histórico</CardTitle>
-              <History className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">Ver todas</div>
-              <p className="text-xs text-muted-foreground">
-                Acesse suas avaliações anteriores
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="cursor-pointer hover:shadow-lg transition-shadow" onClick={() => navigate('/coins')}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Comprar Coins</CardTitle>
-              <TrendingUp className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">Adquirir</div>
-              <p className="text-xs text-muted-foreground">
-                Pacotes a partir de R$ 9,90
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-
-        <Card>
+        {/* Main Evaluation Card */}
+        <Card className="border-2 border-primary/20 shadow-lg">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Image className="h-5 w-5" />
-              Nova Avaliação
+            <CardTitle className="flex items-center gap-2 text-2xl">
+              <Image className="h-6 w-6" />
+              📸 Fazer Nova Avaliação
             </CardTitle>
-            <CardDescription>
+            <CardDescription className="text-base">
               {coinsBalance === 0 
                 ? 'Você precisa de coins para fazer uma avaliação'
-                : 'Faça upload de uma imagem para analisar seu perfil'}
+                : 'Faça upload de uma captura de tela do seu perfil do Instagram'}
             </CardDescription>
           </CardHeader>
           <CardContent>
             {coinsBalance === 0 ? (
-              <div className="text-center py-8">
-                <p className="text-muted-foreground mb-4">
-                  Ops! Você não tem coins suficientes para fazer uma avaliação.
+              <div className="text-center py-12">
+                <div className="w-16 h-16 mx-auto mb-4 bg-muted rounded-full flex items-center justify-center">
+                  <Image className="h-8 w-8 text-muted-foreground" />
+                </div>
+                <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+                  Ops! Você não tem coins suficientes para fazer uma avaliação. Adquira um pacote para continuar!
                 </p>
-                <Button onClick={() => navigate('/coins')}>
-                  <Coins className="mr-2 h-4 w-4" />
-                  Comprar Coins
+                <Button 
+                  size="lg"
+                  onClick={() => {
+                    navigate('/#precos');
+                    setTimeout(() => {
+                      document.getElementById('precos')?.scrollIntoView({ behavior: 'smooth' });
+                    }, 100);
+                  }}
+                >
+                  Ver Planos de Coins
                 </Button>
               </div>
             ) : (
@@ -205,6 +176,12 @@ export default function Dashboard() {
             )}
           </CardContent>
         </Card>
+
+        {/* Recent Analyses Section */}
+        <RecentAnalysesSection />
+
+        {/* Checklist Section */}
+        <ChecklistSection />
         
         {viewState === 'locked' && <LockedResultModal overallScore={mockScore} />}
       </div>
