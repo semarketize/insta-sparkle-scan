@@ -18,66 +18,69 @@ export const LockedResultModal: React.FC<LockedResultModalProps> = ({ overallSco
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
+        className="w-full max-w-md"
       >
-        <Card className="max-w-md w-full shadow-2xl">
-          <CardHeader className="text-center">
-            <div className="w-16 h-16 mx-auto mb-4 bg-gradient-button rounded-full flex items-center justify-center">
-              <Lock className="w-8 h-8 text-white" />
+        <Card className="shadow-2xl">
+          <CardHeader className="text-center pb-4 space-y-2">
+            <div className="w-12 h-12 mx-auto bg-gradient-button rounded-full flex items-center justify-center">
+              <Lock className="w-6 h-6 text-white" />
             </div>
-            <h2 className="text-2xl font-bold mb-2">🔒 Resultado Pronto!</h2>
-            <p className="text-muted-foreground">
+            <h2 className="text-xl md:text-2xl font-bold">🔒 Resultado Pronto!</h2>
+            <p className="text-sm text-muted-foreground">
               Sua análise está completa, mas você precisa de coins para visualizar o resultado completo
             </p>
           </CardHeader>
           
-          <CardContent className="space-y-6">
-            <div className="flex justify-center">
-              <ScoreCircle score={overallScore} />
+          <CardContent className="space-y-4 pt-0">
+            <div className="flex justify-center -mt-2">
+              <div className="scale-90">
+                <ScoreCircle score={overallScore} />
+              </div>
             </div>
 
-            <div className="bg-gradient-to-r from-primary/10 to-primary/5 rounded-lg p-4 border border-primary/20">
-              <p className="font-semibold text-lg mb-3 text-center">O que está incluso na análise:</p>
-              <ul className="space-y-2 text-sm">
+            <div className="bg-gradient-to-r from-primary/10 to-primary/5 rounded-lg p-3 border border-primary/20">
+              <p className="font-semibold text-sm mb-2 text-center">O que está incluso na análise:</p>
+              <ul className="space-y-1.5 text-xs">
                 <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold">✓</span>
+                  <span className="text-primary font-bold mt-0.5">✓</span>
                   <span>Análise completa de 8 categorias do seu perfil</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold">✓</span>
+                  <span className="text-primary font-bold mt-0.5">✓</span>
                   <span>Feedback personalizado e acionável</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold">✓</span>
+                  <span className="text-primary font-bold mt-0.5">✓</span>
                   <span>Ações prioritárias ranqueadas por impacto</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold">✓</span>
+                  <span className="text-primary font-bold mt-0.5">✓</span>
                   <span>Histórico salvo permanentemente</span>
                 </li>
               </ul>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2">
               <Button 
-                size="lg" 
-                className="w-full bg-gradient-button text-white"
+                size="default"
+                className="w-full bg-gradient-button text-white h-11"
                 onClick={() => navigate('/coins')}
               >
-                <ShoppingCart className="mr-2 h-5 w-5" />
+                <ShoppingCart className="mr-2 h-4 w-4" />
                 Ver Planos de Coins
               </Button>
 
               <Button 
                 variant="outline" 
-                size="lg"
-                className="w-full"
+                size="default"
+                className="w-full h-11"
                 onClick={() => navigate('/auth')}
               >
                 Já tem conta? Fazer Login
               </Button>
             </div>
 
-            <p className="text-xs text-center text-muted-foreground">
+            <p className="text-xs text-center text-muted-foreground pt-1">
               💎 Cada análise custa apenas 1 coin
             </p>
           </CardContent>
