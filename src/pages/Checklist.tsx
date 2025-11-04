@@ -1,11 +1,10 @@
 import { useState, useEffect } from 'react';
-import { Instagram, ArrowLeft, Home } from 'lucide-react';
+import { Instagram, ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
-import { LanguageSelector } from '@/components/shared/LanguageSelector';
+import { UnifiedHeader } from '@/components/shared/UnifiedHeader';
 import { WhatsAppButton } from '@/components/shared/WhatsAppButton';
 import { ChecklistCard } from '@/components/checklist/ChecklistCard';
 import { CelebrationModal } from '@/components/checklist/CelebrationModal';
@@ -63,14 +62,14 @@ export default function Checklist() {
     }
   }, [checklistProgress]);
   return <div className="min-h-screen bg-gradient-app">
-      <LanguageSelector />
+      <UnifiedHeader />
 
       <div className="max-w-6xl mx-auto px-4 md:px-6 py-8 md:py-12">
         {/* Header */}
         <div className="mb-8">
-          <Button variant="ghost" onClick={() => navigate('/')} className="text-white hover:text-white/80 mb-4">
+          <Button variant="ghost" onClick={() => navigate('/dashboard')} className="text-white hover:text-white/80 mb-4">
             <ArrowLeft className="w-4 h-4 mr-2" />
-            {language === 'pt-BR' ? 'Voltar' : language === 'en' ? 'Back' : 'Volver'}
+            {language === 'pt-BR' ? 'Voltar ao Dashboard' : language === 'en' ? 'Back to Dashboard' : 'Volver al Dashboard'}
           </Button>
 
           <div className="text-center">
@@ -113,13 +112,6 @@ export default function Checklist() {
           </div>
         </Tabs>
 
-        {/* Back to Evaluator Button */}
-        <div className="mt-12 text-center">
-          <Button onClick={() => navigate('/')} size="lg" className="bg-white text-primary hover:bg-gray-100">
-            <Home className="w-5 h-5 mr-2" />
-            {language === 'pt-BR' ? 'Voltar ao Avaliador' : language === 'en' ? 'Back to Evaluator' : 'Volver al Evaluador'}
-          </Button>
-        </div>
       </div>
 
       <CelebrationModal open={celebrationModal.open} onClose={() => setCelebrationModal({

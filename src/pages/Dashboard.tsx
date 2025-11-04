@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
+import { UnifiedHeader } from '@/components/shared/UnifiedHeader';
 import { RecentAnalysesSection } from '@/components/dashboard/RecentAnalysesSection';
 import { ChecklistSection } from '@/components/dashboard/ChecklistSection';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -108,7 +108,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-background">
-      <DashboardHeader />
+      <UnifiedHeader />
       
       <div className="container mx-auto px-4 py-8 space-y-8">
         {/* Welcome Section */}

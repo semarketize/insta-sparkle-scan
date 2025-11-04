@@ -1,5 +1,5 @@
 import { WhatsAppButton } from '@/components/shared/WhatsAppButton';
-import { Header } from '@/components/shared/Header';
+import { UnifiedHeader } from '@/components/shared/UnifiedHeader';
 import { HeroSection } from '@/components/landing/HeroSection';
 import { BenefitsSection } from '@/components/landing/BenefitsSection';
 import { HowItWorksSection } from '@/components/landing/HowItWorksSection';
@@ -11,7 +11,7 @@ import { PricingCard } from '@/components/coins/PricingCard';
 export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-app">
-      <Header />
+      <UnifiedHeader />
       <HeroSection />
       <BenefitsSection />
       <HowItWorksSection />
