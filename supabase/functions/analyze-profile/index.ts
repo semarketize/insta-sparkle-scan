@@ -1,3 +1,4 @@
+import "https://deno.land/x/xhr@0.1.0/mod.ts";
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
@@ -81,102 +82,281 @@ serve(async (req) => {
       });
     }
 
-    // Mock analysis result
-    const analysisResult = {
-      overallScore: Math.floor(Math.random() * 30) + 60,
-      profilePhoto: { 
-        score: Math.floor(Math.random() * 30) + 65, 
-        feedback: {
-          'pt-BR': 'Sua foto de perfil está boa!',
-          'en': 'Your profile photo is good!',
-          'es': '¡Tu foto de perfil está bien!'
-        },
-        tips: {
-          'pt-BR': ['Use boa iluminação', 'Mantenha o fundo limpo'],
-          'en': ['Use good lighting', 'Keep background clean'],
-          'es': ['Usa buena iluminación', 'Mantén el fondo limpio']
-        }
+    // Call Lovable AI for real analysis
+    console.log('Calling Lovable AI for analysis...');
+    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
+    
+    const aiResponse = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${LOVABLE_API_KEY}`,
+        'Content-Type': 'application/json',
       },
-      bio: { 
-        score: Math.floor(Math.random() * 30) + 65, 
-        feedback: {
-          'pt-BR': 'Bio bem estruturada!',
-          'en': 'Well-structured bio!',
-          'es': '¡Bio bien estructurada!'
-        },
-        tips: {
-          'pt-BR': ['Adicione mais emojis', 'Inclua call-to-action'],
-          'en': ['Add more emojis', 'Include call-to-action'],
-          'es': ['Agrega más emojis', 'Incluye call-to-action']
-        }
-      },
-      username: { 
-        score: Math.floor(Math.random() * 30) + 70, 
-        feedback: {
-          'pt-BR': 'Username memorável!',
-          'en': 'Memorable username!',
-          'es': '¡Username memorable!'
-        },
-        tips: {
-          'pt-BR': ['Mantenha consistência'],
-          'en': ['Keep consistency'],
-          'es': ['Mantén consistencia']
-        }
-      },
-      cta: { 
-        score: Math.floor(Math.random() * 30) + 60, 
-        feedback: {
-          'pt-BR': 'CTA claro!',
-          'en': 'Clear CTA!',
-          'es': '¡CTA claro!'
-        },
-        tips: {
-          'pt-BR': ['Use verbos de ação'],
-          'en': ['Use action verbs'],
-          'es': ['Usa verbos de acción']
-        }
-      },
-      bioLink: { 
-        score: Math.floor(Math.random() * 30) + 65, 
-        feedback: {
-          'pt-BR': 'Link funcional!',
-          'en': 'Functional link!',
-          'es': '¡Link funcional!'
-        },
-        tips: {
-          'pt-BR': ['Teste regularmente'],
-          'en': ['Test regularly'],
-          'es': ['Prueba regularmente']
-        }
-      },
-      highlights: { 
-        score: Math.floor(Math.random() * 30) + 70, 
-        feedback: {
-          'pt-BR': 'Destaques organizados!',
-          'en': 'Organized highlights!',
-          'es': '¡Destacados organizados!'
-        },
-        tips: {
-          'pt-BR': ['Atualize frequentemente'],
-          'en': ['Update frequently'],
-          'es': ['Actualiza frecuentemente']
-        }
-      },
-      priorities: {
-        'pt-BR': [
-          { title: 'Melhorar iluminação da foto', description: 'Usar luz natural ou ring light', impact: 'alto' },
-          { title: 'Adicionar emojis na bio', description: 'Tornar mais visual', impact: 'médio' }
+      body: JSON.stringify({
+        model: 'google/gemini-2.5-flash',
+        messages: [
+          {
+            role: 'system',
+            content: `You are an expert Instagram profile analyzer. Analyze the Instagram profile screenshot and provide scores (0-100) and specific feedback for each category. Be consistent - same profile should get same scores. Provide feedback in PT-BR, EN, and ES.`
+          },
+          {
+            role: 'user',
+            content: [
+              { 
+                type: 'text', 
+                text: 'Analyze this Instagram profile screenshot thoroughly. Evaluate: Profile Photo quality, Bio effectiveness, Username memorability, Call-to-Action clarity, Bio Link presence, and Highlights organization. Provide constructive feedback and actionable tips.' 
+              },
+              { 
+                type: 'image_url', 
+                image_url: { url: imageBase64 } 
+              }
+            ]
+          }
         ],
-        'en': [
-          { title: 'Improve photo lighting', description: 'Use natural light or ring light', impact: 'high' },
-          { title: 'Add emojis to bio', description: 'Make it more visual', impact: 'medium' }
-        ],
-        'es': [
-          { title: 'Mejorar iluminación de foto', description: 'Usar luz natural o ring light', impact: 'alto' },
-          { title: 'Agregar emojis en bio', description: 'Hacerla más visual', impact: 'medio' }
-        ]
+        tools: [{
+          type: 'function',
+          function: {
+            name: 'analyze_instagram_profile',
+            description: 'Analyze Instagram profile and return structured scores and feedback',
+            parameters: {
+              type: 'object',
+              properties: {
+                overallScore: { type: 'number', minimum: 0, maximum: 100 },
+                profilePhoto: {
+                  type: 'object',
+                  properties: {
+                    score: { type: 'number', minimum: 0, maximum: 100 },
+                    feedback: {
+                      type: 'object',
+                      properties: {
+                        'pt-BR': { type: 'string' },
+                        'en': { type: 'string' },
+                        'es': { type: 'string' }
+                      },
+                      required: ['pt-BR', 'en', 'es']
+                    },
+                    tips: {
+                      type: 'object',
+                      properties: {
+                        'pt-BR': { type: 'array', items: { type: 'string' } },
+                        'en': { type: 'array', items: { type: 'string' } },
+                        'es': { type: 'array', items: { type: 'string' } }
+                      },
+                      required: ['pt-BR', 'en', 'es']
+                    }
+                  },
+                  required: ['score', 'feedback', 'tips']
+                },
+                bio: {
+                  type: 'object',
+                  properties: {
+                    score: { type: 'number', minimum: 0, maximum: 100 },
+                    feedback: {
+                      type: 'object',
+                      properties: {
+                        'pt-BR': { type: 'string' },
+                        'en': { type: 'string' },
+                        'es': { type: 'string' }
+                      },
+                      required: ['pt-BR', 'en', 'es']
+                    },
+                    tips: {
+                      type: 'object',
+                      properties: {
+                        'pt-BR': { type: 'array', items: { type: 'string' } },
+                        'en': { type: 'array', items: { type: 'string' } },
+                        'es': { type: 'array', items: { type: 'string' } }
+                      },
+                      required: ['pt-BR', 'en', 'es']
+                    }
+                  },
+                  required: ['score', 'feedback', 'tips']
+                },
+                username: {
+                  type: 'object',
+                  properties: {
+                    score: { type: 'number', minimum: 0, maximum: 100 },
+                    feedback: {
+                      type: 'object',
+                      properties: {
+                        'pt-BR': { type: 'string' },
+                        'en': { type: 'string' },
+                        'es': { type: 'string' }
+                      },
+                      required: ['pt-BR', 'en', 'es']
+                    },
+                    tips: {
+                      type: 'object',
+                      properties: {
+                        'pt-BR': { type: 'array', items: { type: 'string' } },
+                        'en': { type: 'array', items: { type: 'string' } },
+                        'es': { type: 'array', items: { type: 'string' } }
+                      },
+                      required: ['pt-BR', 'en', 'es']
+                    }
+                  },
+                  required: ['score', 'feedback', 'tips']
+                },
+                cta: {
+                  type: 'object',
+                  properties: {
+                    score: { type: 'number', minimum: 0, maximum: 100 },
+                    feedback: {
+                      type: 'object',
+                      properties: {
+                        'pt-BR': { type: 'string' },
+                        'en': { type: 'string' },
+                        'es': { type: 'string' }
+                      },
+                      required: ['pt-BR', 'en', 'es']
+                    },
+                    tips: {
+                      type: 'object',
+                      properties: {
+                        'pt-BR': { type: 'array', items: { type: 'string' } },
+                        'en': { type: 'array', items: { type: 'string' } },
+                        'es': { type: 'array', items: { type: 'string' } }
+                      },
+                      required: ['pt-BR', 'en', 'es']
+                    }
+                  },
+                  required: ['score', 'feedback', 'tips']
+                },
+                bioLink: {
+                  type: 'object',
+                  properties: {
+                    score: { type: 'number', minimum: 0, maximum: 100 },
+                    feedback: {
+                      type: 'object',
+                      properties: {
+                        'pt-BR': { type: 'string' },
+                        'en': { type: 'string' },
+                        'es': { type: 'string' }
+                      },
+                      required: ['pt-BR', 'en', 'es']
+                    },
+                    tips: {
+                      type: 'object',
+                      properties: {
+                        'pt-BR': { type: 'array', items: { type: 'string' } },
+                        'en': { type: 'array', items: { type: 'string' } },
+                        'es': { type: 'array', items: { type: 'string' } }
+                      },
+                      required: ['pt-BR', 'en', 'es']
+                    }
+                  },
+                  required: ['score', 'feedback', 'tips']
+                },
+                highlights: {
+                  type: 'object',
+                  properties: {
+                    score: { type: 'number', minimum: 0, maximum: 100 },
+                    feedback: {
+                      type: 'object',
+                      properties: {
+                        'pt-BR': { type: 'string' },
+                        'en': { type: 'string' },
+                        'es': { type: 'string' }
+                      },
+                      required: ['pt-BR', 'en', 'es']
+                    },
+                    tips: {
+                      type: 'object',
+                      properties: {
+                        'pt-BR': { type: 'array', items: { type: 'string' } },
+                        'en': { type: 'array', items: { type: 'string' } },
+                        'es': { type: 'array', items: { type: 'string' } }
+                      },
+                      required: ['pt-BR', 'en', 'es']
+                    }
+                  },
+                  required: ['score', 'feedback', 'tips']
+                },
+                priorities: {
+                  type: 'object',
+                  properties: {
+                    'pt-BR': {
+                      type: 'array',
+                      items: {
+                        type: 'object',
+                        properties: {
+                          title: { type: 'string' },
+                          description: { type: 'string' },
+                          impact: { type: 'string', enum: ['alto', 'médio', 'baixo'] }
+                        },
+                        required: ['title', 'description', 'impact']
+                      }
+                    },
+                    'en': {
+                      type: 'array',
+                      items: {
+                        type: 'object',
+                        properties: {
+                          title: { type: 'string' },
+                          description: { type: 'string' },
+                          impact: { type: 'string', enum: ['high', 'medium', 'low'] }
+                        },
+                        required: ['title', 'description', 'impact']
+                      }
+                    },
+                    'es': {
+                      type: 'array',
+                      items: {
+                        type: 'object',
+                        properties: {
+                          title: { type: 'string' },
+                          description: { type: 'string' },
+                          impact: { type: 'string', enum: ['alto', 'medio', 'bajo'] }
+                        },
+                        required: ['title', 'description', 'impact']
+                      }
+                    }
+                  },
+                  required: ['pt-BR', 'en', 'es']
+                }
+              },
+              required: ['overallScore', 'profilePhoto', 'bio', 'username', 'cta', 'bioLink', 'highlights', 'priorities']
+            }
+          }
+        }],
+        tool_choice: { type: 'function', function: { name: 'analyze_instagram_profile' } }
+      })
+    });
+
+    if (!aiResponse.ok) {
+      const errorText = await aiResponse.text();
+      console.error('Lovable AI error:', aiResponse.status, errorText);
+      
+      if (aiResponse.status === 429) {
+        return new Response(JSON.stringify({ 
+          error: 'Limite de requisições excedido. Tente novamente em alguns instantes.' 
+        }), {
+          status: 429,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
       }
-    };
+      
+      if (aiResponse.status === 402) {
+        return new Response(JSON.stringify({ 
+          error: 'Créditos insuficientes. Por favor, adicione créditos ao workspace.' 
+        }), {
+          status: 402,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+      
+      throw new Error(`AI analysis failed: ${errorText}`);
+    }
+
+    const aiData = await aiResponse.json();
+    console.log('AI Response:', JSON.stringify(aiData, null, 2));
+    
+    const toolCall = aiData.choices?.[0]?.message?.tool_calls?.[0];
+    if (!toolCall?.function?.arguments) {
+      throw new Error('No tool call response from AI');
+    }
+    
+    const analysisResult = JSON.parse(toolCall.function.arguments);
 
     const { data: analysisId, error: processError } = await supabase.rpc('process_analysis', {
       p_user_id: user.id,

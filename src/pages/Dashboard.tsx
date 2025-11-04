@@ -89,7 +89,7 @@ export default function Dashboard() {
       toast.success(`Análise concluída! Você agora tem ${data.coins_remaining} coins`);
       
       setTimeout(() => {
-        navigate('/history');
+        navigate(`/analysis/${data.analysis_id}`);
       }, 1500);
 
     } catch (error) {

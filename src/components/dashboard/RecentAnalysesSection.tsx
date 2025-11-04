@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -15,6 +16,7 @@ interface Analysis {
 }
 
 export const RecentAnalysesSection = () => {
+  const navigate = useNavigate();
   const { toast } = useToast();
   const [analyses, setAnalyses] = useState<Analysis[]>([]);
   const [loading, setLoading] = useState(true);
@@ -94,7 +96,11 @@ export const RecentAnalysesSection = () => {
       <CardContent className="space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {analyses.map((analysis) => (
-            <Card key={analysis.id} className="hover:shadow-md transition-shadow cursor-pointer border-2">
+            <Card 
+              key={analysis.id} 
+              className="hover:shadow-md transition-shadow cursor-pointer border-2"
+              onClick={() => navigate(`/analysis/${analysis.id}`)}
+            >
               <CardContent className="pt-4 pb-3">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
