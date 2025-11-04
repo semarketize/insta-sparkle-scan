@@ -53,28 +53,28 @@ export const UnifiedHeader = () => {
 
   return (
     <header className="sticky top-0 z-50 bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 text-white shadow-elegant">
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
+      <div className="container mx-auto px-3 sm:px-4 py-3 sm:py-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
             <img 
               src={logo} 
               alt="Avaliagram" 
-              className="h-10 cursor-pointer hover:opacity-90 transition-opacity" 
+              className="h-8 sm:h-10 w-auto object-contain cursor-pointer hover:opacity-90 transition-opacity flex-shrink-0" 
               onClick={() => navigate(user ? '/dashboard' : '/')}
             />
             
             {user && (
-              <div className="flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2">
-                <Coins className="h-5 w-5 text-yellow-300" />
-                <span className="font-bold">{coinsBalance}</span>
+              <div className="hidden xs:flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 flex-shrink-0">
+                <Coins className="h-4 w-4 sm:h-5 sm:w-5 text-yellow-300" />
+                <span className="font-bold text-sm sm:text-base">{coinsBalance}</span>
               </div>
             )}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
             <Select value={language} onValueChange={setLanguage}>
-              <SelectTrigger className="w-32 bg-white/20 backdrop-blur-sm border-white/30 text-white hover:bg-white/30 transition-smooth font-semibold">
-                <Globe className="w-4 h-4 mr-2" />
+              <SelectTrigger className="w-24 sm:w-32 bg-white/20 backdrop-blur-sm border-white/30 text-white hover:bg-white/30 transition-smooth font-semibold text-sm">
+                <Globe className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1 sm:mr-2 flex-shrink-0" />
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-background border-2 border-primary/20 shadow-xl z-[100]">
@@ -94,27 +94,27 @@ export const UnifiedHeader = () => {
               <Button 
                 variant="ghost" 
                 onClick={() => navigate('/auth')}
-                className="font-semibold text-white hover:bg-white/20"
+                className="font-semibold text-white hover:bg-white/20 text-sm sm:text-base px-3 sm:px-4"
               >
                 {language === 'pt-BR' ? 'Entrar' : language === 'en' ? 'Login' : 'Entrar'}
               </Button>
             ) : (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="relative h-10 w-10 rounded-full hover:bg-white/20">
-                    <Avatar>
+                  <Button variant="ghost" className="relative h-9 w-9 sm:h-10 sm:w-10 rounded-full hover:bg-white/20 p-0">
+                    <Avatar className="h-9 w-9 sm:h-10 sm:w-10">
                       <AvatarImage src={profile?.avatar_url || undefined} />
-                      <AvatarFallback className="bg-white text-primary">
+                      <AvatarFallback className="bg-white text-primary text-sm sm:text-base">
                         {profile?.username?.charAt(0).toUpperCase() || 'U'}
                       </AvatarFallback>
                     </Avatar>
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
+                <DropdownMenuContent align="end" className="w-56">
                   <DropdownMenuLabel>
                     <div className="flex flex-col space-y-1">
-                      <p className="text-sm font-medium">{profile?.full_name || profile?.username}</p>
-                      <p className="text-xs text-muted-foreground">@{profile?.username}</p>
+                      <p className="text-sm font-medium truncate">{profile?.full_name || profile?.username}</p>
+                      <p className="text-xs text-muted-foreground truncate">@{profile?.username}</p>
                     </div>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
