@@ -4,22 +4,23 @@ import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import { ScoreCircle } from './ScoreCircle';
 import { motion } from 'framer-motion';
-
 interface LockedResultModalProps {
   overallScore: number;
 }
-
-export const LockedResultModal: React.FC<LockedResultModalProps> = ({ overallScore }) => {
+export const LockedResultModal: React.FC<LockedResultModalProps> = ({
+  overallScore
+}) => {
   const navigate = useNavigate();
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-md p-4">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3 }}
-        className="w-full max-w-md"
-      >
+  return <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-md p-4">
+      <motion.div initial={{
+      opacity: 0,
+      scale: 0.9
+    }} animate={{
+      opacity: 1,
+      scale: 1
+    }} transition={{
+      duration: 0.3
+    }} className="w-full max-w-md">
         <Card className="shadow-2xl">
           <CardHeader className="text-center pb-4 space-y-2">
             <div className="w-12 h-12 mx-auto bg-gradient-button rounded-full flex items-center justify-center">
@@ -61,36 +62,26 @@ export const LockedResultModal: React.FC<LockedResultModalProps> = ({ overallSco
             </div>
 
             <div className="space-y-2">
-              <Button 
-                size="default"
-                className="w-full bg-gradient-button text-white h-11"
-                onClick={() => {
-                  navigate('/#precos');
-                  setTimeout(() => {
-                    document.getElementById('precos')?.scrollIntoView({ behavior: 'smooth' });
-                  }, 100);
-                }}
-              >
+              <Button size="default" className="w-full bg-gradient-button text-white h-11" onClick={() => {
+              navigate('/#precos');
+              setTimeout(() => {
+                document.getElementById('precos')?.scrollIntoView({
+                  behavior: 'smooth'
+                });
+              }, 100);
+            }}>
                 <ShoppingCart className="mr-2 h-4 w-4" />
                 Ver Planos de Coins
               </Button>
 
-              <Button 
-                variant="outline" 
-                size="default"
-                className="w-full h-11"
-                onClick={() => navigate('/auth')}
-              >
+              <Button variant="outline" size="default" className="w-full h-11" onClick={() => navigate('/auth')}>
                 Já tem conta? Fazer Login
               </Button>
             </div>
 
-            <p className="text-xs text-center text-muted-foreground pt-1">
-              💎 Cada análise custa apenas 1 coin
-            </p>
+            
           </CardContent>
         </Card>
       </motion.div>
-    </div>
-  );
+    </div>;
 };
