@@ -3,10 +3,12 @@ import { UnifiedHeader } from '@/components/shared/UnifiedHeader';
 import { RecentAnalysesSection } from '@/components/dashboard/RecentAnalysesSection';
 import { ChecklistSection } from '@/components/dashboard/ChecklistSection';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { useApp } from '@/context/AppContext';
 import { useNavigate } from 'react-router-dom';
-import { Image } from 'lucide-react';
+import { Image, Coins, TrendingUp, CheckSquare } from 'lucide-react';
 import { UploadZone } from '@/components/avaliador/UploadZone';
 import { ImagePreview } from '@/components/avaliador/ImagePreview';
 import { AnalysisLoading } from '@/components/avaliador/AnalysisLoading';
@@ -106,84 +108,152 @@ export default function Dashboard() {
     setViewState('upload');
   };
 
+  const [activeTab, setActiveTab] = useState('dashboard');
+
   return (
     <div className="min-h-screen bg-background">
       <UnifiedHeader />
       
-      <div className="container mx-auto px-4 py-8 space-y-8">
-        {/* Welcome Section */}
-        <div className="mb-6">
-          <h1 className="text-3xl md:text-4xl font-bold mb-2">
-            Olá, {profile?.full_name || profile?.username}! 👋
-          </h1>
-          <p className="text-muted-foreground text-lg">
-            Você tem <span className="font-bold text-primary">{coinsBalance} coins</span> disponíveis
-          </p>
+      <div className="container mx-auto px-4 py-6 space-y-6">
+        {/* Welcome + Quick Stats */}
+        <div className="space-y-4">
+          <div>
+            <h1 className="text-3xl md:text-4xl font-bold mb-2">
+              Olá, {profile?.full_name || profile?.username}! 👋
+            </h1>
+          </div>
+
+          {/* Quick Stats Row */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+              <CardContent className="p-4 flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-gradient-button flex items-center justify-center">
+                  <Coins className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">Coins Disponíveis</p>
+                  <p className="text-2xl font-bold text-primary">{coinsBalance}</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+              <CardContent className="p-4 flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center">
+                  <TrendingUp className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">Avaliações</p>
+                  <p className="text-2xl font-bold">5</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+              <CardContent className="p-4 flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+                  <CheckSquare className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">Checklist</p>
+                  <p className="text-2xl font-bold">60%</p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </div>
 
-        {/* Main Evaluation Card */}
-        <Card className="border-2 border-primary/20 shadow-lg">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-2xl">
-              <Image className="h-6 w-6" />
-              📸 Fazer Nova Avaliação
-            </CardTitle>
-            <CardDescription className="text-base">
-              {coinsBalance === 0 
-                ? 'Você precisa de coins para fazer uma avaliação'
-                : 'Faça upload de uma captura de tela do seu perfil do Instagram'}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            {coinsBalance === 0 ? (
-              <div className="text-center py-12">
-                <div className="w-16 h-16 mx-auto mb-4 bg-muted rounded-full flex items-center justify-center">
-                  <Image className="h-8 w-8 text-muted-foreground" />
-                </div>
-                <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-                  Ops! Você não tem coins suficientes para fazer uma avaliação. Adquira um pacote para continuar!
-                </p>
-                <Button 
-                  size="lg"
-                  onClick={() => {
-                    navigate('/#precos');
-                    setTimeout(() => {
-                      document.getElementById('precos')?.scrollIntoView({ behavior: 'smooth' });
-                    }, 100);
-                  }}
-                >
-                  Ver Planos de Coins
-                </Button>
-              </div>
-            ) : (
-              <>
-                {viewState === 'upload' && <UploadZone onFileSelect={handleFileSelect} />}
-                {viewState === 'preview' && uploadedImage && (
-                  <ImagePreview 
-                    imageUrl={uploadedImage} 
-                    onAnalyze={handleAnalyze}
-                    onChangeImage={handleChangeImage}
-                  />
-                )}
-                {viewState === 'analyzing' && uploadedImage && (
-                  <AnalysisLoading 
-                    progress={progress} 
-                    imageUrl={uploadedImage}
-                    onChangeImage={handleChangeImage}
-                  />
-                )}
-              </>
-            )}
-          </CardContent>
-        </Card>
+        {/* Tabs Navigation */}
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+          <TabsList className="grid w-full max-w-md grid-cols-3 h-12">
+            <TabsTrigger value="dashboard" className="text-sm font-semibold">
+              Dashboard
+            </TabsTrigger>
+            <TabsTrigger value="checklist" className="text-sm font-semibold">
+              Checklist
+            </TabsTrigger>
+            <TabsTrigger value="historico" className="text-sm font-semibold">
+              Histórico
+            </TabsTrigger>
+          </TabsList>
 
-        {/* Recent Analyses Section */}
-        <RecentAnalysesSection />
+          <TabsContent value="dashboard" className="space-y-6">
+            {/* Main Evaluation Card */}
+            <Card className="border-2 border-primary/20 shadow-lg">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-2xl">
+                  <Image className="h-6 w-6" />
+                  📸 Fazer Nova Avaliação
+                </CardTitle>
+                <CardDescription className="text-base">
+                  {coinsBalance === 0 
+                    ? 'Você precisa de coins para fazer uma avaliação'
+                    : 'Faça upload de uma captura de tela do seu perfil do Instagram'}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {coinsBalance === 0 ? (
+                  <div className="text-center py-12">
+                    <div className="w-16 h-16 mx-auto mb-4 bg-muted rounded-full flex items-center justify-center">
+                      <Image className="h-8 w-8 text-muted-foreground" />
+                    </div>
+                    <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+                      Ops! Você não tem coins suficientes para fazer uma avaliação. Adquira um pacote para continuar!
+                    </p>
+                    <Button 
+                      size="lg"
+                      className="bg-gradient-button text-white hover:scale-105 transition-all"
+                      onClick={() => {
+                        navigate('/#precos');
+                        setTimeout(() => {
+                          document.getElementById('precos')?.scrollIntoView({ behavior: 'smooth' });
+                        }, 100);
+                      }}
+                    >
+                      Ver Planos de Coins
+                    </Button>
+                  </div>
+                ) : (
+                  <>
+                    {viewState === 'upload' && <UploadZone onFileSelect={handleFileSelect} />}
+                    {viewState === 'preview' && uploadedImage && (
+                      <ImagePreview 
+                        imageUrl={uploadedImage} 
+                        onAnalyze={handleAnalyze}
+                        onChangeImage={handleChangeImage}
+                      />
+                    )}
+                    {viewState === 'analyzing' && uploadedImage && (
+                      <AnalysisLoading 
+                        progress={progress} 
+                        imageUrl={uploadedImage}
+                        onChangeImage={handleChangeImage}
+                      />
+                    )}
+                  </>
+                )}
+              </CardContent>
+            </Card>
 
-        {/* Checklist Section */}
-        <ChecklistSection />
+            {/* Recent Analyses Preview */}
+            <RecentAnalysesSection />
+          </TabsContent>
+
+          <TabsContent value="checklist">
+            <ChecklistSection />
+          </TabsContent>
+
+          <TabsContent value="historico">
+            <RecentAnalysesSection />
+          </TabsContent>
+        </Tabs>
         
-        {viewState === 'locked' && <LockedResultModal overallScore={mockScore} />}
+        {viewState === 'locked' && (
+          <LockedResultModal 
+            overallScore={mockScore} 
+            onClose={() => setViewState('upload')}
+          />
+        )}
       </div>
     </div>
   );

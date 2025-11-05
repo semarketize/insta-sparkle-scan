@@ -58,15 +58,22 @@ export const HeroSection = () => {
   return (
     <section className="relative py-16 md:py-24 px-4">
       <div className="max-w-5xl mx-auto">
-        {viewState === 'initial' && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-              {t.hero.headline.includes('"Invisíveis"') ? (
+        {/* Hero sempre visível - tamanho dinâmico */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-8"
+        >
+          <h1 className={`font-bold mb-4 leading-tight transition-all duration-500 ${
+            viewState === 'initial' 
+              ? 'text-4xl md:text-6xl lg:text-7xl' 
+              : viewState === 'upload' 
+              ? 'text-3xl md:text-4xl' 
+              : 'text-2xl md:text-3xl'
+          }`}>
+            {viewState === 'initial' ? (
+              t.hero.headline.includes('"Invisíveis"') ? (
                 <>
                   {t.hero.headline.split('"Invisíveis"')[0]}
                   <span className="text-gradient-primary">"Invisíveis"</span>
@@ -80,18 +87,38 @@ export const HeroSection = () => {
                 </>
               ) : (
                 t.hero.headline
-              )}
-            </h1>
+              )
+            ) : viewState === 'upload' ? (
+              t.hero.uploadTitle.includes('Perfil') ? (
+                <>
+                  Faça Upload do Seu <span className="text-gradient-primary">Perfil</span>
+                </>
+              ) : t.hero.uploadTitle.includes('Profile') ? (
+                <>
+                  Upload Your <span className="text-gradient-primary">Profile</span>
+                </>
+              ) : (
+                <>
+                  Sube Tu <span className="text-gradient-primary">Perfil</span>
+                </>
+              )
+            ) : (
+              <>
+                Analisando Seu <span className="text-gradient-primary">Perfil</span>
+              </>
+            )}
+          </h1>
 
-            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-12">
-              {t.hero.description}
+          {(viewState === 'initial' || viewState === 'upload') && (
+            <p className={`text-muted-foreground max-w-3xl mx-auto mb-8 transition-all duration-500 ${
+              viewState === 'initial' ? 'text-lg md:text-xl' : 'text-base md:text-lg'
+            }`}>
+              {viewState === 'initial' ? t.hero.description : t.hero.uploadDescription}
             </p>
+          )}
 
-            <div className="max-w-2xl mx-auto mb-8">
-              <UploadZone onFileSelect={handleFileSelect} />
-            </div>
-
-            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
+          {viewState === 'initial' && (
+            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground mb-8">
               <div className="flex items-center gap-2">
                 <span className="text-2xl">⚡</span>
                 <span>{t.hero.benefits.fast}</span>
@@ -105,52 +132,38 @@ export const HeroSection = () => {
                 <span>{t.hero.benefits.secure}</span>
               </div>
             </div>
-          </motion.div>
-        )}
+          )}
+        </motion.div>
 
-        {viewState === 'upload' && (
-          <div className="space-y-8">
-            <div className="text-center">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                {t.hero.uploadTitle.includes('Perfil') ? (
-                  <>
-                    Faça Upload do Seu <span className="text-gradient-primary">Perfil</span>
-                  </>
-                ) : t.hero.uploadTitle.includes('Profile') ? (
-                  <>
-                    Upload Your <span className="text-gradient-primary">Profile</span>
-                  </>
-                ) : (
-                  <>
-                    Sube Tu <span className="text-gradient-primary">Perfil</span>
-                  </>
-                )}
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                {t.hero.uploadDescription}
-              </p>
-            </div>
+        {/* Conteúdo dinâmico por estado */}
+        <div className="max-w-2xl mx-auto">
+          {(viewState === 'initial' || viewState === 'upload') && (
             <UploadZone onFileSelect={handleFileSelect} />
-          </div>
-        )}
+          )}
 
-        {viewState === 'preview' && uploadedImage && (
-          <ImagePreview 
-            imageUrl={uploadedImage} 
-            onChangeImage={handleChangeImage} 
-            onAnalyze={handleAnalyze} 
+          {viewState === 'preview' && uploadedImage && (
+            <ImagePreview 
+              imageUrl={uploadedImage} 
+              onChangeImage={handleChangeImage} 
+              onAnalyze={handleAnalyze} 
+            />
+          )}
+
+          {viewState === 'analyzing' && uploadedImage && (
+            <AnalysisLoading 
+              progress={progress} 
+              imageUrl={uploadedImage} 
+              onChangeImage={handleChangeImage} 
+            />
+          )}
+        </div>
+
+        {viewState === 'locked' && (
+          <LockedResultModal 
+            overallScore={mockScore} 
+            onClose={() => setViewState('upload')}
           />
         )}
-
-        {viewState === 'analyzing' && uploadedImage && (
-          <AnalysisLoading 
-            progress={progress} 
-            imageUrl={uploadedImage} 
-            onChangeImage={handleChangeImage} 
-          />
-        )}
-
-        {viewState === 'locked' && <LockedResultModal overallScore={mockScore} />}
       </div>
     </section>
   );

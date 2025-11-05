@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, ImageIcon, ChevronRight } from 'lucide-react';
-import { format } from 'date-fns';
+import { format, formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';
 
@@ -86,44 +88,53 @@ export const RecentAnalysesSection = () => {
     );
   }
 
+  const getScoreBadgeColor = (score: number) => {
+    if (score >= 80) return 'bg-green-500 hover:bg-green-600';
+    if (score >= 60) return 'bg-yellow-500 hover:bg-yellow-600';
+    return 'bg-red-500 hover:bg-red-600';
+  };
+
   return (
-    <Card>
+    <Card className="border-2 border-primary/10 shadow-lg">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          📊 Suas Avaliações Recentes
+        <CardTitle className="flex items-center gap-2 text-xl">
+          📊 Histórico de Avaliações
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-3">
+      <CardContent className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {analyses.map((analysis) => (
             <Card 
               key={analysis.id} 
-              className="hover:shadow-md transition-shadow cursor-pointer border-2"
+              className="group cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] border-2 border-primary/20 hover:border-primary/40"
               onClick={() => navigate(`/analysis/${analysis.id}`)}
             >
-              <CardContent className="pt-4 pb-3">
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center gap-2">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
-                      <span className="text-white font-bold text-lg">{analysis.overall_score}</span>
-                    </div>
-                    <div>
-                      <p className="text-xs text-muted-foreground">Score</p>
-                      <p className="font-semibold text-sm">{analysis.overall_score}/100</p>
-                    </div>
+              <CardContent className="pt-4 pb-4 relative">
+                {/* Badge de score no canto */}
+                <Badge className={`absolute top-3 right-3 ${getScoreBadgeColor(analysis.overall_score)} text-white font-bold px-2 py-1 shadow-md`}>
+                  {analysis.overall_score}
+                </Badge>
+
+                <div className="mb-4 pt-2">
+                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary via-primary to-primary/70 flex items-center justify-center mb-2 shadow-lg group-hover:shadow-glow transition-all">
+                    <span className="text-white font-bold text-2xl">{analysis.overall_score}</span>
                   </div>
-                  <div className="text-right">
-                    <p className="text-xs text-muted-foreground">
-                      {format(new Date(analysis.created_at), 'dd/MM/yyyy', { locale: ptBR })}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {format(new Date(analysis.created_at), 'HH:mm')}
-                    </p>
-                  </div>
+                  <p className="text-xs text-muted-foreground font-medium">
+                    {formatDistanceToNow(new Date(analysis.created_at), { 
+                      addSuffix: true, 
+                      locale: ptBR 
+                    })}
+                  </p>
                 </div>
-                <div className="flex items-center justify-between text-xs text-muted-foreground">
-                  <span>💎 {analysis.coins_spent} coin</span>
-                  <ChevronRight className="h-4 w-4" />
+
+                <div className="space-y-1.5">
+                  <p className="text-sm font-semibold text-foreground">8 categorias analisadas</p>
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    <span className="flex items-center gap-1">
+                      💎 <span className="font-medium">{analysis.coins_spent} coin</span>
+                    </span>
+                    <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  </div>
                 </div>
               </CardContent>
             </Card>

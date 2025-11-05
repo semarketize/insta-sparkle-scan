@@ -30,7 +30,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
         <Button
           variant="outline"
           onClick={onChangeImage}
-          className="w-full sm:w-auto"
+          className="w-full sm:w-auto border-2 border-foreground/30 bg-background hover:bg-foreground/10 text-foreground font-semibold shadow-sm hover:shadow-md transition-all"
         >
           <RefreshCw className="w-4 h-4 mr-2" />
           {t.button.changeImage}
@@ -38,7 +38,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
 
         <Button
           onClick={onAnalyze}
-          className="w-full sm:w-auto bg-gradient-button text-white px-8 py-6 text-lg font-bold shadow-elegant hover:shadow-glow transition-smooth"
+          className="w-full sm:w-auto bg-gradient-button text-white px-8 py-6 text-lg font-bold shadow-elegant hover:shadow-glow transition-all hover:scale-105"
         >
           <Sparkles className="w-5 h-5 mr-2" />
           {t.button.analyzeNow}
