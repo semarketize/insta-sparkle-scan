@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
 import { useApp } from '@/context/AppContext';
 import { useNavigate } from 'react-router-dom';
 import { Image, Coins, TrendingUp, CheckSquare } from 'lucide-react';
@@ -25,6 +26,7 @@ export default function Dashboard() {
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
   const [mockScore] = useState(Math.floor(Math.random() * 20) + 65);
+  const [isLoadingStats, setIsLoadingStats] = useState(true);
 
   const handleFileSelect = (file: File) => {
     const reader = new FileReader();
@@ -110,6 +112,12 @@ export default function Dashboard() {
 
   const [activeTab, setActiveTab] = useState('dashboard');
 
+  useEffect(() => {
+    // Simular carregamento inicial de stats
+    const timer = setTimeout(() => setIsLoadingStats(false), 800);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <UnifiedHeader />
@@ -125,41 +133,59 @@ export default function Dashboard() {
 
           {/* Quick Stats Row */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
-              <CardContent className="p-4 flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-gradient-button flex items-center justify-center">
-                  <Coins className="h-6 w-6 text-white" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Coins Disponíveis</p>
-                  <p className="text-2xl font-bold text-primary">{coinsBalance}</p>
-                </div>
-              </CardContent>
-            </Card>
+            {isLoadingStats ? (
+              <>
+                {[1, 2, 3].map((i) => (
+                  <Card key={i} className="border-2 border-primary/20">
+                    <CardContent className="p-4 flex items-center gap-3">
+                      <Skeleton className="w-12 h-12 rounded-full" />
+                      <div className="flex-1">
+                        <Skeleton className="h-4 w-24 mb-2" />
+                        <Skeleton className="h-8 w-16" />
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </>
+            ) : (
+              <>
+                <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+                  <CardContent className="p-4 flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-full bg-gradient-button flex items-center justify-center">
+                      <Coins className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <p className="text-sm text-muted-foreground">Coins Disponíveis</p>
+                      <p className="text-2xl font-bold text-primary">{coinsBalance}</p>
+                    </div>
+                  </CardContent>
+                </Card>
 
-            <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
-              <CardContent className="p-4 flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center">
-                  <TrendingUp className="h-6 w-6 text-white" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Avaliações</p>
-                  <p className="text-2xl font-bold">5</p>
-                </div>
-              </CardContent>
-            </Card>
+                <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+                  <CardContent className="p-4 flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center">
+                      <TrendingUp className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <p className="text-sm text-muted-foreground">Avaliações</p>
+                      <p className="text-2xl font-bold">5</p>
+                    </div>
+                  </CardContent>
+                </Card>
 
-            <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
-              <CardContent className="p-4 flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
-                  <CheckSquare className="h-6 w-6 text-white" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Checklist</p>
-                  <p className="text-2xl font-bold">60%</p>
-                </div>
-              </CardContent>
-            </Card>
+                <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+                  <CardContent className="p-4 flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+                      <CheckSquare className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <p className="text-sm text-muted-foreground">Checklist</p>
+                      <p className="text-2xl font-bold">60%</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </>
+            )}
           </div>
         </div>
 

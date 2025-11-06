@@ -57,14 +57,28 @@ export const RecentAnalysesSection = () => {
 
   if (loading) {
     return (
-      <Card>
+      <Card className="border-2 border-primary/10 shadow-lg">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            📊 Suas Avaliações Recentes
+          <CardTitle className="flex items-center gap-2 text-xl">
+            📊 Histórico de Avaliações
           </CardTitle>
         </CardHeader>
-        <CardContent className="flex items-center justify-center py-8">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[1, 2, 3].map((i) => (
+              <Card key={i} className="border-2 border-primary/20">
+                <CardContent className="pt-4 pb-4">
+                  <div className="flex items-start justify-between mb-4">
+                    <Skeleton className="h-16 w-16 rounded-full" />
+                    <Skeleton className="h-6 w-16 rounded-full" />
+                  </div>
+                  <Skeleton className="h-3 w-24 mb-4" />
+                  <Skeleton className="h-4 w-full mb-2" />
+                  <Skeleton className="h-3 w-32" />
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </CardContent>
       </Card>
     );
