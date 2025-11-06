@@ -157,8 +157,7 @@ export const RecentAnalysesSection = () => {
         
         {analyses.length >= 3 && !showAll && (
           <Button 
-            variant="outline" 
-            className="w-full"
+            className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
             onClick={() => setShowAll(true)}
           >
             Ver todas as avaliações

@@ -30,7 +30,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
         <Button
           variant="outline"
           onClick={onChangeImage}
-          className="w-full sm:w-auto border-2 border-foreground/30 bg-background hover:bg-foreground/10 text-foreground font-semibold shadow-sm hover:shadow-md transition-all"
+          className="w-full sm:w-auto border-2 border-primary bg-background hover:bg-primary hover:text-primary-foreground text-foreground font-semibold shadow-sm hover:shadow-md transition-all"
         >
           <RefreshCw className="w-4 h-4 mr-2" />
           {t.button.changeImage}

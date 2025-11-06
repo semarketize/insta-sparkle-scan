@@ -40,28 +40,34 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <Card className="bg-white rounded-xl p-6 border-2 border-gray-100 hover:border-gray-200 transition-all">
+      <Card className="bg-card rounded-xl p-6 border border-border hover:shadow-lg transition-all">
         <div className="flex items-center gap-3 mb-4">
-          <div className={`w-12 h-12 bg-gradient-to-br ${colorClasses[color]} rounded-full flex items-center justify-center text-white`}>
+          <div className={`w-12 h-12 bg-gradient-to-br ${colorClasses[color]} rounded-full flex items-center justify-center text-white shadow-sm`}>
             {icon}
           </div>
           <div className="flex-1">
-            <h4 className="text-lg font-bold text-card-foreground">{title}</h4>
+            <h4 className="text-lg font-bold text-foreground">{title}</h4>
           </div>
-          <Badge variant={score >= 70 ? 'default' : 'destructive'} className="text-lg px-3 py-1">
+          <div className={`text-lg font-bold px-3 py-1 rounded-md ${
+            score >= 80 
+              ? 'bg-success/10 text-success' 
+              : score >= 60 
+              ? 'bg-warning/10 text-warning' 
+              : 'bg-destructive/10 text-destructive'
+          }`}>
             {score}/100
-          </Badge>
+          </div>
         </div>
 
-        <Progress value={score} className="mb-4" />
+        <Progress value={score} className="mb-4 h-2" />
 
-        <p className="text-sm text-muted-foreground mb-4">{feedback}</p>
+        <p className="text-sm text-foreground/70 mb-4 leading-relaxed">{feedback}</p>
 
         <Button
           variant="ghost"
           size="sm"
           onClick={() => setExpanded(!expanded)}
-          className="w-full"
+          className="w-full hover:bg-primary/5 text-foreground"
         >
           {expanded ? (
             <>
@@ -81,12 +87,12 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="mt-4 space-y-2"
+            className="mt-4 space-y-3 bg-muted/30 rounded-lg p-4"
           >
             {tips.map((tip, index) => (
-              <div key={index} className="flex items-start gap-2 text-sm">
-                <span className="text-primary font-bold">•</span>
-                <span className="text-muted-foreground">{tip}</span>
+              <div key={index} className="flex items-start gap-3 text-sm">
+                <span className="text-primary font-bold text-base mt-0.5">✓</span>
+                <span className="text-foreground/80 leading-relaxed">{tip}</span>
               </div>
             ))}
           </motion.div>

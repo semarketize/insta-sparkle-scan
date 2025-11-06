@@ -125,21 +125,40 @@ export default function AnalysisDetail() {
         </Button>
 
         {/* Overall Score */}
-        <Card className="mb-8 border-2 border-primary/20">
-          <CardHeader className="text-center">
-            <CardTitle className="text-3xl mb-4">
+        <Card className="mb-8 bg-card shadow-elegant border-2 border-primary/10">
+          <CardHeader className="text-center pb-2">
+            <CardTitle className="text-2xl md:text-3xl font-bold text-foreground">
               {language === 'pt-BR' ? '🎯 Resultado da Análise' : language === 'en' ? '🎯 Analysis Result' : '🎯 Resultado del Análisis'}
             </CardTitle>
           </CardHeader>
-          <CardContent className="flex flex-col items-center">
-            <ScoreCircle score={analysis.overall_score} />
-            <p className="text-center text-muted-foreground mt-4 max-w-2xl">
-              {language === 'pt-BR' 
-                ? 'Confira abaixo a análise detalhada de cada aspecto do seu perfil e as ações prioritárias para melhorar!' 
-                : language === 'en'
-                ? 'Check below the detailed analysis of each aspect of your profile and priority actions to improve!'
-                : '¡Consulta a continuación el análisis detallado de cada aspecto de tu perfil y las acciones prioritarias para mejorar!'}
-            </p>
+          <CardContent className="flex flex-col items-center pt-4">
+            <div className="mb-6">
+              <ScoreCircle score={analysis.overall_score} />
+            </div>
+            <div className="text-center max-w-2xl">
+              <div className="mb-3">
+                <span className={`inline-block px-4 py-2 rounded-full text-sm font-semibold ${
+                  analysis.overall_score >= 80 
+                    ? 'bg-success/10 text-success' 
+                    : analysis.overall_score >= 60 
+                    ? 'bg-warning/10 text-warning' 
+                    : 'bg-destructive/10 text-destructive'
+                }`}>
+                  {analysis.overall_score >= 80 
+                    ? (language === 'pt-BR' ? 'Excelente' : language === 'en' ? 'Excellent' : 'Excelente')
+                    : analysis.overall_score >= 60 
+                    ? (language === 'pt-BR' ? 'Bom' : language === 'en' ? 'Good' : 'Bueno')
+                    : (language === 'pt-BR' ? 'Precisa Melhorar' : language === 'en' ? 'Needs Improvement' : 'Necesita Mejorar')}
+                </span>
+              </div>
+              <p className="text-foreground/80 text-sm md:text-base">
+                {language === 'pt-BR' 
+                  ? 'Confira abaixo a análise detalhada de cada aspecto do seu perfil e as ações prioritárias para melhorar!' 
+                  : language === 'en'
+                  ? 'Check below the detailed analysis of each aspect of your profile and priority actions to improve!'
+                  : '¡Consulta a continuación el análisis detallado de cada aspecto de tu perfil y las acciones prioritarias para mejorar!'}
+              </p>
+            </div>
           </CardContent>
         </Card>
 
@@ -166,11 +185,23 @@ export default function AnalysisDetail() {
 
         {/* Priority Actions */}
         {data.priorities && data.priorities[lang] && (
-          <Card className="mb-8">
+          <Card className="mb-8 bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-950/20 dark:to-red-950/20 border-2 border-orange-200/50 dark:border-orange-800/50">
             <CardHeader>
-              <CardTitle className="text-2xl">
-                🚀 {language === 'pt-BR' ? 'Ações Prioritárias' : language === 'en' ? 'Priority Actions' : 'Acciones Prioritarias'}
-              </CardTitle>
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-full flex items-center justify-center shadow-lg">
+                  <span className="text-2xl">🚀</span>
+                </div>
+                <CardTitle className="text-xl md:text-2xl text-foreground">
+                  {language === 'pt-BR' ? 'Ações Prioritárias' : language === 'en' ? 'Priority Actions' : 'Acciones Prioritarias'}
+                </CardTitle>
+              </div>
+              <p className="text-sm text-foreground/70 mt-2">
+                {language === 'pt-BR' 
+                  ? 'Implemente estas ações para maximizar o impacto no seu perfil' 
+                  : language === 'en'
+                  ? 'Implement these actions to maximize the impact on your profile'
+                  : 'Implementa estas acciones para maximizar el impacto en tu perfil'}
+              </p>
             </CardHeader>
             <CardContent className="space-y-4">
               {data.priorities[lang].map((priority, index) => (
@@ -191,7 +222,7 @@ export default function AnalysisDetail() {
           <Button 
             size="lg"
             onClick={() => navigate('/dashboard')}
-            className="bg-gradient-button text-white"
+            className="bg-gradient-button text-white hover:opacity-90 shadow-elegant hover:shadow-glow transition-all hover:scale-105"
           >
             <Sparkles className="h-5 w-5 mr-2" />
             {language === 'pt-BR' ? 'Fazer Nova Análise' : language === 'en' ? 'New Analysis' : 'Nuevo Análisis'}
@@ -201,6 +232,7 @@ export default function AnalysisDetail() {
             size="lg"
             variant="outline"
             onClick={() => navigate('/checklist')}
+            className="border-2 border-primary hover:bg-primary hover:text-primary-foreground transition-all"
           >
             {language === 'pt-BR' ? '✅ Ver Checklist Completo' : language === 'en' ? '✅ View Full Checklist' : '✅ Ver Lista Completa'}
           </Button>
