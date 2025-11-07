@@ -109,6 +109,18 @@ export default function AnalysisDetail() {
     return cat.titlePt;
   };
 
+  // Calculate top strengths and weaknesses
+  const categoriesWithScores = categories
+    .map(cat => {
+      const categoryData = data[cat.key as keyof typeof data] as { score: number } | undefined;
+      return categoryData ? { ...cat, score: categoryData.score } : null;
+    })
+    .filter((cat): cat is NonNullable<typeof cat> => cat !== null)
+    .sort((a, b) => b.score - a.score);
+
+  const topStrengths = categoriesWithScores.slice(0, 3);
+  const topWeaknesses = categoriesWithScores.slice(-3).reverse();
+
   return (
     <div className="min-h-screen bg-background">
       <UnifiedHeader />
@@ -125,33 +137,33 @@ export default function AnalysisDetail() {
         </Button>
 
         {/* Overall Score */}
-        <Card className="mb-8 bg-card shadow-elegant border-2 border-primary/10">
-          <CardHeader className="text-center pb-2">
-            <CardTitle className="text-2xl md:text-3xl font-bold text-foreground">
+        <Card className="mb-8 bg-gradient-to-br from-primary/5 via-card to-card shadow-xl border-2 border-primary/20">
+          <CardHeader className="text-center pb-4">
+            <CardTitle className="text-3xl md:text-4xl font-bold text-foreground mb-2">
               {language === 'pt-BR' ? '🎯 Resultado da Análise' : language === 'en' ? '🎯 Analysis Result' : '🎯 Resultado del Análisis'}
             </CardTitle>
           </CardHeader>
-          <CardContent className="flex flex-col items-center pt-4">
+          <CardContent className="flex flex-col items-center pt-2">
             <div className="mb-6">
               <ScoreCircle score={analysis.overall_score} />
             </div>
             <div className="text-center max-w-2xl">
-              <div className="mb-3">
-                <span className={`inline-block px-4 py-2 rounded-full text-sm font-semibold ${
+              <div className="mb-4">
+                <span className={`inline-block px-6 py-2.5 rounded-full text-base font-bold shadow-md ${
                   analysis.overall_score >= 80 
-                    ? 'bg-success/10 text-success' 
+                    ? 'bg-success/20 text-success border-2 border-success/30' 
                     : analysis.overall_score >= 60 
-                    ? 'bg-warning/10 text-warning' 
-                    : 'bg-destructive/10 text-destructive'
+                    ? 'bg-warning/20 text-warning border-2 border-warning/30' 
+                    : 'bg-destructive/20 text-destructive border-2 border-destructive/30'
                 }`}>
                   {analysis.overall_score >= 80 
-                    ? (language === 'pt-BR' ? 'Excelente' : language === 'en' ? 'Excellent' : 'Excelente')
+                    ? (language === 'pt-BR' ? '✨ Excelente' : language === 'en' ? '✨ Excellent' : '✨ Excelente')
                     : analysis.overall_score >= 60 
-                    ? (language === 'pt-BR' ? 'Bom' : language === 'en' ? 'Good' : 'Bueno')
-                    : (language === 'pt-BR' ? 'Precisa Melhorar' : language === 'en' ? 'Needs Improvement' : 'Necesita Mejorar')}
+                    ? (language === 'pt-BR' ? '👍 Bom' : language === 'en' ? '👍 Good' : '👍 Bueno')
+                    : (language === 'pt-BR' ? '⚠️ Precisa Melhorar' : language === 'en' ? '⚠️ Needs Improvement' : '⚠️ Necesita Mejorar')}
                 </span>
               </div>
-              <p className="text-foreground/80 text-sm md:text-base">
+              <p className="text-foreground/90 text-base md:text-lg leading-relaxed">
                 {language === 'pt-BR' 
                   ? 'Confira abaixo a análise detalhada de cada aspecto do seu perfil e as ações prioritárias para melhorar!' 
                   : language === 'en'
@@ -162,8 +174,60 @@ export default function AnalysisDetail() {
           </CardContent>
         </Card>
 
+        {/* Executive Summary */}
+        <Card className="mb-8 bg-card border-2 border-border shadow-lg">
+          <CardHeader>
+            <CardTitle className="text-xl md:text-2xl font-bold text-foreground flex items-center gap-2">
+              📊 {language === 'pt-BR' ? 'Resumo Executivo' : language === 'en' ? 'Executive Summary' : 'Resumen Ejecutivo'}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Top Strengths */}
+            <div className="space-y-3">
+              <h4 className="text-lg font-semibold text-foreground flex items-center gap-2">
+                💪 {language === 'pt-BR' ? 'Principais Pontos Fortes' : language === 'en' ? 'Top Strengths' : 'Principales Fortalezas'}
+              </h4>
+              {topStrengths.map((cat, idx) => (
+                <div key={cat.key} className="flex items-center gap-3 p-3 bg-success/10 rounded-lg border border-success/20">
+                  <span className="text-2xl">{cat.icon}</span>
+                  <div className="flex-1">
+                    <p className="text-sm font-medium text-foreground">{getTitle(cat)}</p>
+                  </div>
+                  <span className="text-lg font-bold text-success">{cat.score}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Top Weaknesses */}
+            <div className="space-y-3">
+              <h4 className="text-lg font-semibold text-foreground flex items-center gap-2">
+                ⚠️ {language === 'pt-BR' ? 'Áreas que Precisam de Atenção' : language === 'en' ? 'Areas Needing Attention' : 'Áreas que Necesitan Atención'}
+              </h4>
+              {topWeaknesses.map((cat, idx) => (
+                <div key={cat.key} className="flex items-center gap-3 p-3 bg-warning/10 rounded-lg border border-warning/20">
+                  <span className="text-2xl">{cat.icon}</span>
+                  <div className="flex-1">
+                    <p className="text-sm font-medium text-foreground">{getTitle(cat)}</p>
+                  </div>
+                  <span className="text-lg font-bold text-warning">{cat.score}</span>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Categories Section Title */}
+        <div className="mb-6">
+          <h3 className="text-2xl font-bold text-foreground mb-2">
+            {language === 'pt-BR' ? '🔍 Análise Detalhada por Categoria' : language === 'en' ? '🔍 Detailed Analysis by Category' : '🔍 Análisis Detallado por Categoría'}
+          </h3>
+          <p className="text-foreground/70">
+            {language === 'pt-BR' ? 'Veja o desempenho de cada aspecto do seu perfil' : language === 'en' ? 'See the performance of each aspect of your profile' : 'Ve el rendimiento de cada aspecto de tu perfil'}
+          </p>
+        </div>
+
         {/* Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
           {categories.map((cat) => {
             const categoryData = data[cat.key as keyof typeof data] as { score: number; feedback: Record<string, string>; tips: Record<string, string[]> } | undefined;
             
@@ -185,23 +249,25 @@ export default function AnalysisDetail() {
 
         {/* Priority Actions */}
         {data.priorities && data.priorities[lang] && (
-          <Card className="mb-8 bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-950/20 dark:to-red-950/20 border-2 border-orange-200/50 dark:border-orange-800/50">
+          <Card className="mb-8 bg-card border-2 border-primary/20 shadow-xl">
             <CardHeader>
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-full flex items-center justify-center shadow-lg">
-                  <span className="text-2xl">🚀</span>
+              <div className="flex items-center gap-3 mb-2">
+                <div className="w-14 h-14 bg-gradient-to-br from-primary to-primary/80 rounded-full flex items-center justify-center shadow-lg">
+                  <span className="text-3xl">🚀</span>
                 </div>
-                <CardTitle className="text-xl md:text-2xl text-foreground">
-                  {language === 'pt-BR' ? 'Ações Prioritárias' : language === 'en' ? 'Priority Actions' : 'Acciones Prioritarias'}
-                </CardTitle>
+                <div className="flex-1">
+                  <CardTitle className="text-2xl md:text-3xl text-foreground">
+                    {language === 'pt-BR' ? 'Ações Prioritárias' : language === 'en' ? 'Priority Actions' : 'Acciones Prioritarias'}
+                  </CardTitle>
+                  <p className="text-sm text-foreground/70 mt-1">
+                    {language === 'pt-BR' 
+                      ? 'Implemente estas ações para maximizar o impacto no seu perfil' 
+                      : language === 'en'
+                      ? 'Implement these actions to maximize the impact on your profile'
+                      : 'Implementa estas acciones para maximizar el impacto en tu perfil'}
+                  </p>
+                </div>
               </div>
-              <p className="text-sm text-foreground/70 mt-2">
-                {language === 'pt-BR' 
-                  ? 'Implemente estas ações para maximizar o impacto no seu perfil' 
-                  : language === 'en'
-                  ? 'Implement these actions to maximize the impact on your profile'
-                  : 'Implementa estas acciones para maximizar el impacto en tu perfil'}
-              </p>
             </CardHeader>
             <CardContent className="space-y-4">
               {data.priorities[lang].map((priority, index) => (
@@ -218,11 +284,11 @@ export default function AnalysisDetail() {
         )}
 
         {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
           <Button 
             size="lg"
             onClick={() => navigate('/dashboard')}
-            className="bg-gradient-button text-white hover:opacity-90 shadow-elegant hover:shadow-glow transition-all hover:scale-105"
+            className="bg-gradient-button text-white hover:opacity-90 shadow-elegant hover:shadow-glow transition-all hover:scale-105 text-base px-8"
           >
             <Sparkles className="h-5 w-5 mr-2" />
             {language === 'pt-BR' ? 'Fazer Nova Análise' : language === 'en' ? 'New Analysis' : 'Nuevo Análisis'}
@@ -232,7 +298,7 @@ export default function AnalysisDetail() {
             size="lg"
             variant="outline"
             onClick={() => navigate('/checklist')}
-            className="border-2 border-primary hover:bg-primary hover:text-primary-foreground transition-all"
+            className="border-2 border-primary hover:bg-primary hover:text-primary-foreground transition-all hover:scale-105 text-base px-8"
           >
             {language === 'pt-BR' ? '✅ Ver Checklist Completo' : language === 'en' ? '✅ View Full Checklist' : '✅ Ver Lista Completa'}
           </Button>

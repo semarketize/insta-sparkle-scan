@@ -1,5 +1,7 @@
 import { Badge } from '@/components/ui/badge';
+import { Card } from '@/components/ui/card';
 import { useApp } from '@/context/AppContext';
+import { AlertCircle, AlertTriangle, Info } from 'lucide-react';
 
 interface PriorityItemProps {
   number: number;
@@ -8,10 +10,22 @@ interface PriorityItemProps {
   impact: 'alto' | 'médio' | 'baixo';
 }
 
-const impactColors = {
-  alto: 'bg-red-100 text-red-700 border-red-200',
-  médio: 'bg-yellow-100 text-yellow-700 border-yellow-200',
-  baixo: 'bg-blue-100 text-blue-700 border-blue-200',
+const impactConfig = {
+  alto: {
+    colors: 'bg-destructive/10 text-destructive border-destructive/30',
+    icon: AlertCircle,
+    badgeClass: 'bg-destructive/20 text-destructive border border-destructive/50',
+  },
+  médio: {
+    colors: 'bg-warning/10 text-warning border-warning/30',
+    icon: AlertTriangle,
+    badgeClass: 'bg-warning/20 text-warning border border-warning/50',
+  },
+  baixo: {
+    colors: 'bg-primary/10 text-primary border-primary/30',
+    icon: Info,
+    badgeClass: 'bg-primary/20 text-primary border border-primary/50',
+  },
 };
 
 export const PriorityItem: React.FC<PriorityItemProps> = ({
@@ -21,21 +35,26 @@ export const PriorityItem: React.FC<PriorityItemProps> = ({
   impact
 }) => {
   const { t } = useApp();
+  const config = impactConfig[impact];
+  const Icon = config.icon;
 
   return (
-    <div className="flex items-start gap-4 p-4 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg border border-orange-200">
-      <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-orange-500 to-red-500 text-white rounded-full flex items-center justify-center font-bold">
-        {number}
-      </div>
-      <div className="flex-1">
-        <div className="flex items-center gap-2 mb-1">
-          <h5 className="font-bold text-card-foreground">{title}</h5>
-          <Badge className={impactColors[impact]}>
-            {t.priorities.impactLabels[impact]}
-          </Badge>
+    <Card className="p-5 border-2 hover:shadow-lg transition-all hover:-translate-y-0.5">
+      <div className="flex items-start gap-4">
+        <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-primary to-primary/80 text-primary-foreground rounded-full flex items-center justify-center font-bold text-lg shadow-md">
+          {number}
         </div>
-        <p className="text-sm text-muted-foreground">{description}</p>
+        <div className="flex-1">
+          <div className="flex items-center gap-3 mb-2 flex-wrap">
+            <h5 className="font-bold text-lg text-foreground">{title}</h5>
+            <Badge className={config.badgeClass}>
+              <Icon className="w-3 h-3 mr-1" />
+              {t.priorities.impactLabels[impact]}
+            </Badge>
+          </div>
+          <p className="text-base text-foreground/90 leading-relaxed">{description}</p>
+        </div>
       </div>
-    </div>
+    </Card>
   );
 };

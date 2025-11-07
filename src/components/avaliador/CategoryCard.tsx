@@ -40,44 +40,44 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <Card className="bg-card rounded-xl p-6 border border-border hover:shadow-lg transition-all">
-        <div className="flex items-center gap-3 mb-4">
-          <div className={`w-12 h-12 bg-gradient-to-br ${colorClasses[color]} rounded-full flex items-center justify-center text-white shadow-sm`}>
+      <Card className="bg-card rounded-xl p-8 border-2 hover:shadow-xl transition-all hover:-translate-y-1">
+        <div className="flex items-center gap-4 mb-5">
+          <div className={`w-14 h-14 bg-gradient-to-br ${colorClasses[color]} rounded-full flex items-center justify-center text-white shadow-md text-2xl`}>
             {icon}
           </div>
           <div className="flex-1">
-            <h4 className="text-lg font-bold text-foreground">{title}</h4>
+            <h4 className="text-xl font-bold text-foreground">{title}</h4>
           </div>
-          <div className={`text-lg font-bold px-3 py-1 rounded-md ${
+          <div className={`text-xl font-bold px-4 py-2 rounded-lg shadow-sm ${
             score >= 80 
-              ? 'bg-success/10 text-success' 
+              ? 'bg-success/20 text-success border border-success/30' 
               : score >= 60 
-              ? 'bg-warning/10 text-warning' 
-              : 'bg-destructive/10 text-destructive'
+              ? 'bg-warning/20 text-warning border border-warning/30' 
+              : 'bg-destructive/20 text-destructive border border-destructive/30'
           }`}>
-            {score}/100
+            {score}
           </div>
         </div>
 
-        <Progress value={score} className="mb-4 h-2" />
+        <Progress value={score} className="mb-5 h-3" />
 
-        <p className="text-sm text-foreground/70 mb-4 leading-relaxed">{feedback}</p>
+        <p className="text-base text-foreground/90 mb-5 leading-relaxed">{feedback}</p>
 
         <Button
           variant="ghost"
           size="sm"
           onClick={() => setExpanded(!expanded)}
-          className="w-full hover:bg-primary/5 text-foreground"
+          className="w-full hover:bg-primary/10 text-foreground font-medium"
         >
           {expanded ? (
             <>
-              <ChevronUp className="w-4 h-4 mr-2" />
+              <ChevronUp className="w-5 h-5 mr-2" />
               Ocultar dicas
             </>
           ) : (
             <>
-              <ChevronDown className="w-4 h-4 mr-2" />
-              Ver dicas ({tips.length})
+              <ChevronDown className="w-5 h-5 mr-2" />
+              Ver {tips.length} dicas práticas
             </>
           )}
         </Button>
@@ -87,12 +87,14 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="mt-4 space-y-3 bg-muted/30 rounded-lg p-4"
+            className="mt-5 space-y-3"
           >
             {tips.map((tip, index) => (
-              <div key={index} className="flex items-start gap-3 text-sm">
-                <span className="text-primary font-bold text-base mt-0.5">✓</span>
-                <span className="text-foreground/80 leading-relaxed">{tip}</span>
+              <div key={index} className="flex items-start gap-3 bg-muted/40 rounded-lg p-4 border border-border/50">
+                <div className="flex-shrink-0 w-6 h-6 bg-primary/20 rounded-full flex items-center justify-center">
+                  <span className="text-primary font-bold text-sm">✓</span>
+                </div>
+                <span className="text-sm text-foreground/90 leading-relaxed">{tip}</span>
               </div>
             ))}
           </motion.div>
