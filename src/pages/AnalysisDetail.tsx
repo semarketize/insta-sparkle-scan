@@ -201,7 +201,7 @@ export default function AnalysisDetail() {
                   {analysis.overall_score >= 80 ? language === 'pt-BR' ? '✨ Excelente' : language === 'en' ? '✨ Excellent' : '✨ Excelente' : analysis.overall_score >= 60 ? language === 'pt-BR' ? '👍 Bom' : language === 'en' ? '👍 Good' : '👍 Bueno' : language === 'pt-BR' ? '⚠️ Precisa Melhorar' : language === 'en' ? '⚠️ Needs Improvement' : '⚠️ Necesita Mejorar'}
                 </span>
               </div>
-              <p className="text-foreground/90 text-base md:text-lg leading-relaxed">
+              <p className="text-base md:text-lg leading-relaxed text-slate-950">
                 {language === 'pt-BR' ? 'Confira abaixo a análise detalhada de cada aspecto do seu perfil e as ações prioritárias para melhorar!' : language === 'en' ? 'Check below the detailed analysis of each aspect of your profile and priority actions to improve!' : '¡Consulta a continuación el análisis detallado de cada aspecto de tu perfil y las acciones prioritarias para mejorar!'}
               </p>
             </div>
