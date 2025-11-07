@@ -79,20 +79,7 @@ export const HeroSection = () => {
               {t.hero.description}
             </p>}
 
-          {viewState === 'initial' && <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground mb-8">
-              <div className="flex items-center gap-2">
-                <span className="text-2xl">⚡</span>
-                <span>{t.hero.benefits.fast}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-2xl">🎯</span>
-                <span>{t.hero.benefits.personalized}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-2xl">🔒</span>
-                <span>{t.hero.benefits.secure}</span>
-              </div>
-            </div>}
+          {viewState === 'initial'}
         </motion.div>
 
         {/* Conteúdo dinâmico por estado */}
