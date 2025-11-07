@@ -6,16 +6,15 @@ import { UploadZone } from '@/components/avaliador/UploadZone';
 import { ImagePreview } from '@/components/avaliador/ImagePreview';
 import { AnalysisLoading } from '@/components/avaliador/AnalysisLoading';
 import { LockedResultModal } from '@/components/avaliador/LockedResultModal';
-
 type ViewState = 'initial' | 'upload' | 'preview' | 'analyzing' | 'locked';
-
 export const HeroSection = () => {
-  const { t } = useApp();
+  const {
+    t
+  } = useApp();
   const [viewState, setViewState] = useState<ViewState>('initial');
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
   const [mockScore] = useState(Math.floor(Math.random() * 20) + 65);
-
   const handleFileSelect = (file: File) => {
     const reader = new FileReader();
     reader.onload = e => {
@@ -24,12 +23,10 @@ export const HeroSection = () => {
     };
     reader.readAsDataURL(file);
   };
-
   const handleAnalyze = () => {
     setViewState('analyzing');
     setProgress(0);
   };
-
   const handleChangeImage = () => {
     setViewState('upload');
     setUploadedImage(null);
@@ -54,47 +51,35 @@ export const HeroSection = () => {
       return () => clearInterval(interval);
     }
   }, [viewState]);
-
-  return (
-    <section className="relative py-16 md:py-24 px-4">
+  return <section className="relative py-16 md:py-24 px-4">
       <div className="max-w-5xl mx-auto">
         {/* Hero sempre visível - tamanho dinâmico */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-8"
-        >
-          <h1 className={`font-bold mb-4 leading-tight transition-all duration-500 ${
-            viewState === 'initial' 
-              ? 'text-4xl md:text-6xl lg:text-7xl' 
-              : 'text-3xl md:text-5xl'
-          }`}>
-            {t.hero.headline.includes('"Invisíveis"') ? (
-              <>
+        <motion.div initial={{
+        opacity: 0,
+        y: 20
+      }} animate={{
+        opacity: 1,
+        y: 0
+      }} transition={{
+        duration: 0.6
+      }} className="text-center mb-8">
+          <h1 className={`font-bold mb-4 leading-tight transition-all duration-500 ${viewState === 'initial' ? 'text-4xl md:text-6xl lg:text-7xl' : 'text-3xl md:text-5xl'}`}>
+            {t.hero.headline.includes('"Invisíveis"') ? <>
                 {t.hero.headline.split('"Invisíveis"')[0]}
                 <span className="text-gradient-primary">"Invisíveis"</span>
                 {t.hero.headline.split('"Invisíveis"')[1]}
-              </>
-            ) : t.hero.headline.includes('"Invisible"') ? (
-              <>
+              </> : t.hero.headline.includes('"Invisible"') ? <>
                 {t.hero.headline.split('"Invisible"')[0]}
                 <span className="text-gradient-primary">"Invisible"</span>
                 {t.hero.headline.split('"Invisible"')[1]}
-              </>
-            ) : (
-              t.hero.headline
-            )}
+              </> : t.hero.headline}
           </h1>
 
-          {viewState === 'initial' && (
-            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
+          {viewState === 'initial' && <p className="md:text-xl max-w-3xl mx-auto mb-8 text-slate-50 text-lg">
               {t.hero.description}
-            </p>
-          )}
+            </p>}
 
-          {viewState === 'initial' && (
-            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground mb-8">
+          {viewState === 'initial' && <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground mb-8">
               <div className="flex items-center gap-2">
                 <span className="text-2xl">⚡</span>
                 <span>{t.hero.benefits.fast}</span>
@@ -107,40 +92,19 @@ export const HeroSection = () => {
                 <span className="text-2xl">🔒</span>
                 <span>{t.hero.benefits.secure}</span>
               </div>
-            </div>
-          )}
+            </div>}
         </motion.div>
 
         {/* Conteúdo dinâmico por estado */}
         <div className="max-w-2xl mx-auto">
-          {(viewState === 'initial' || viewState === 'upload') && (
-            <UploadZone onFileSelect={handleFileSelect} />
-          )}
+          {(viewState === 'initial' || viewState === 'upload') && <UploadZone onFileSelect={handleFileSelect} />}
 
-          {viewState === 'preview' && uploadedImage && (
-            <ImagePreview 
-              imageUrl={uploadedImage} 
-              onChangeImage={handleChangeImage} 
-              onAnalyze={handleAnalyze} 
-            />
-          )}
+          {viewState === 'preview' && uploadedImage && <ImagePreview imageUrl={uploadedImage} onChangeImage={handleChangeImage} onAnalyze={handleAnalyze} />}
 
-          {viewState === 'analyzing' && uploadedImage && (
-            <AnalysisLoading 
-              progress={progress} 
-              imageUrl={uploadedImage} 
-              onChangeImage={handleChangeImage} 
-            />
-          )}
+          {viewState === 'analyzing' && uploadedImage && <AnalysisLoading progress={progress} imageUrl={uploadedImage} onChangeImage={handleChangeImage} />}
         </div>
 
-        {viewState === 'locked' && (
-          <LockedResultModal 
-            overallScore={mockScore} 
-            onClose={() => setViewState('upload')}
-          />
-        )}
+        {viewState === 'locked' && <LockedResultModal overallScore={mockScore} onClose={() => setViewState('upload')} />}
       </div>
-    </section>
-  );
+    </section>;
 };
