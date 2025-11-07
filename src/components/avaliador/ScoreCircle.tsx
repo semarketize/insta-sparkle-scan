@@ -13,7 +13,6 @@ export const ScoreCircle: React.FC<ScoreCircleProps> = ({
     if (score >= 60) return 'hsl(38 92% 50%)'; // warning
     return 'hsl(0 84.2% 60.2%)'; // destructive
   };
-
   return <div className="relative">
       <svg className="w-40 h-40 md:w-48 md:h-48 transform -rotate-90">
         <circle cx="96" cy="96" r={radius} stroke="hsl(var(--muted))" strokeWidth="12" fill="none" />
@@ -35,7 +34,7 @@ export const ScoreCircle: React.FC<ScoreCircleProps> = ({
       }} transition={{
         delay: 0.5,
         type: 'spring'
-      }} className="text-5xl md:text-6xl font-bold text-foreground">
+      }} className="text-5xl md:text-6xl font-bold text-orange-500">
           {score}
         </motion.span>
         <span className="text-lg md:text-xl text-muted-foreground">/100</span>
