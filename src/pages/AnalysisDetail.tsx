@@ -211,20 +211,20 @@ export default function AnalysisDetail() {
         {/* Executive Summary */}
         <Card className="mb-8 bg-card border-2 border-border shadow-lg">
           <CardHeader>
-            <CardTitle className="text-xl md:text-2xl font-bold text-foreground flex items-center gap-2">
+            <CardTitle className="text-xl md:text-2xl font-bold flex items-center gap-2 text-slate-950">
               📊 {language === 'pt-BR' ? 'Resumo Executivo' : language === 'en' ? 'Executive Summary' : 'Resumen Ejecutivo'}
             </CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Top Strengths */}
             <div className="space-y-3">
-              <h4 className="text-lg font-semibold text-foreground flex items-center gap-2">
+              <h4 className="text-lg font-semibold flex items-center gap-2 text-slate-950">
                 💪 {language === 'pt-BR' ? 'Principais Pontos Fortes' : language === 'en' ? 'Top Strengths' : 'Principales Fortalezas'}
               </h4>
-              {topStrengths.map((cat, idx) => <div key={cat.key} className="flex items-center gap-3 p-3 bg-success/10 rounded-lg border border-success/20">
+              {topStrengths.map((cat, idx) => <div key={cat.key} className="flex items-center gap-3 p-3 bg-success/10 rounded-lg border border-success/20 bg-violet-100">
                   <span className="text-2xl">{cat.icon}</span>
                   <div className="flex-1">
-                    <p className="text-sm font-medium text-foreground">{getTitle(cat)}</p>
+                    <p className="text-sm font-medium text-slate-950">{getTitle(cat)}</p>
                   </div>
                   <span className="text-lg font-bold text-success">{cat.score}</span>
                 </div>)}
@@ -235,10 +235,10 @@ export default function AnalysisDetail() {
               <h4 className="text-lg font-semibold text-foreground flex items-center gap-2">
                 ⚠️ {language === 'pt-BR' ? 'Áreas que Precisam de Atenção' : language === 'en' ? 'Areas Needing Attention' : 'Áreas que Necesitan Atención'}
               </h4>
-              {topWeaknesses.map((cat, idx) => <div key={cat.key} className="flex items-center gap-3 p-3 bg-warning/10 rounded-lg border border-warning/20">
+              {topWeaknesses.map((cat, idx) => <div key={cat.key} className="flex items-center gap-3 p-3 bg-warning/10 rounded-lg border border-warning/20 bg-violet-100">
                   <span className="text-2xl">{cat.icon}</span>
                   <div className="flex-1">
-                    <p className="text-sm font-medium text-foreground">{getTitle(cat)}</p>
+                    <p className="text-sm font-medium text-slate-950">{getTitle(cat)}</p>
                   </div>
                   <span className="text-lg font-bold text-warning">{cat.score}</span>
                 </div>)}
