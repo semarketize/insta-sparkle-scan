@@ -68,52 +68,28 @@ export const HeroSection = () => {
           <h1 className={`font-bold mb-4 leading-tight transition-all duration-500 ${
             viewState === 'initial' 
               ? 'text-4xl md:text-6xl lg:text-7xl' 
-              : viewState === 'upload' 
-              ? 'text-3xl md:text-4xl' 
-              : 'text-2xl md:text-3xl'
+              : 'text-3xl md:text-5xl'
           }`}>
-            {viewState === 'initial' ? (
-              t.hero.headline.includes('"Invisíveis"') ? (
-                <>
-                  {t.hero.headline.split('"Invisíveis"')[0]}
-                  <span className="text-gradient-primary">"Invisíveis"</span>
-                  {t.hero.headline.split('"Invisíveis"')[1]}
-                </>
-              ) : t.hero.headline.includes('"Invisible"') ? (
-                <>
-                  {t.hero.headline.split('"Invisible"')[0]}
-                  <span className="text-gradient-primary">"Invisible"</span>
-                  {t.hero.headline.split('"Invisible"')[1]}
-                </>
-              ) : (
-                t.hero.headline
-              )
-            ) : viewState === 'upload' ? (
-              t.hero.uploadTitle.includes('Perfil') ? (
-                <>
-                  Faça Upload do Seu <span className="text-gradient-primary">Perfil</span>
-                </>
-              ) : t.hero.uploadTitle.includes('Profile') ? (
-                <>
-                  Upload Your <span className="text-gradient-primary">Profile</span>
-                </>
-              ) : (
-                <>
-                  Sube Tu <span className="text-gradient-primary">Perfil</span>
-                </>
-              )
-            ) : (
+            {t.hero.headline.includes('"Invisíveis"') ? (
               <>
-                Analisando Seu <span className="text-gradient-primary">Perfil</span>
+                {t.hero.headline.split('"Invisíveis"')[0]}
+                <span className="text-gradient-primary">"Invisíveis"</span>
+                {t.hero.headline.split('"Invisíveis"')[1]}
               </>
+            ) : t.hero.headline.includes('"Invisible"') ? (
+              <>
+                {t.hero.headline.split('"Invisible"')[0]}
+                <span className="text-gradient-primary">"Invisible"</span>
+                {t.hero.headline.split('"Invisible"')[1]}
+              </>
+            ) : (
+              t.hero.headline
             )}
           </h1>
 
-          {(viewState === 'initial' || viewState === 'upload') && (
-            <p className={`text-muted-foreground max-w-3xl mx-auto mb-8 transition-all duration-500 ${
-              viewState === 'initial' ? 'text-lg md:text-xl' : 'text-base md:text-lg'
-            }`}>
-              {viewState === 'initial' ? t.hero.description : t.hero.uploadDescription}
+          {viewState === 'initial' && (
+            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
+              {t.hero.description}
             </p>
           )}
 
