@@ -232,7 +232,7 @@ export default function AnalysisDetail() {
 
             {/* Top Weaknesses */}
             <div className="space-y-3">
-              <h4 className="text-lg font-semibold text-foreground flex items-center gap-2">
+              <h4 className="text-lg font-semibold flex items-center gap-2 text-slate-950">
                 ⚠️ {language === 'pt-BR' ? 'Áreas que Precisam de Atenção' : language === 'en' ? 'Areas Needing Attention' : 'Áreas que Necesitan Atención'}
               </h4>
               {topWeaknesses.map((cat, idx) => <div key={cat.key} className="flex items-center gap-3 p-3 bg-warning/10 rounded-lg border border-warning/20 bg-violet-100">
