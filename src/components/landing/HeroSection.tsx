@@ -51,7 +51,7 @@ export const HeroSection = () => {
       return () => clearInterval(interval);
     }
   }, [viewState]);
-  return <section className="relative py-16 md:py-24 px-4">
+  return <section className="relative py-1 md:py-24 px-4">
       <div className="max-w-5xl mx-auto">
         {/* Hero sempre visível - tamanho dinâmico */}
         <motion.div initial={{
