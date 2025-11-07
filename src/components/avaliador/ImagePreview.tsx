@@ -17,9 +17,9 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
   } = useApp();
   return <Card className="bg-card-glass border-2 border-purple-200 rounded-2xl p-6 md:p-8 mb-8">
       <div className="mb-4 flex justify-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/20 bg-violet-900">
           <span className="text-lg">📸</span>
-          <span className="text-sm font-medium text-violet-900">Prévia da Imagem</span>
+          <span className="text-sm font-medium text-slate-50">Prévia da Imagem</span>
         </div>
       </div>
       <div className="relative mb-6">
