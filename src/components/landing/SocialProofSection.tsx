@@ -58,24 +58,7 @@ export const SocialProofSection = () => {
             </motion.div>)}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {statsData.map((stat, index) => <motion.div key={stat.label} initial={{
-          opacity: 0,
-          scale: 0.9
-        }} whileInView={{
-          opacity: 1,
-          scale: 1
-        }} viewport={{
-          once: true
-        }} transition={{
-          delay: index * 0.1
-        }} className="text-center">
-              <div className="text-4xl md:text-5xl font-bold text-gradient-primary mb-2">
-                {stat.value}
-              </div>
-              <div className="text-muted-foreground">{stat.label}</div>
-            </motion.div>)}
-        </div>
+        
       </div>
     </section>;
 };
