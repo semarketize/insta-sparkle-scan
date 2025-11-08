@@ -277,10 +277,10 @@ export default function AnalysisDetail() {
                   <span className="text-3xl">🚀</span>
                 </div>
                 <div className="flex-1">
-                  <CardTitle className="text-2xl md:text-3xl text-foreground">
+                  <CardTitle className="text-2xl md:text-3xl text-slate-950">
                     {language === 'pt-BR' ? 'Ações Prioritárias' : language === 'en' ? 'Priority Actions' : 'Acciones Prioritarias'}
                   </CardTitle>
-                  <p className="text-sm text-foreground/70 mt-1">
+                  <p className="text-sm mt-1 text-slate-950">
                     {language === 'pt-BR' ? 'Implemente estas ações para maximizar o impacto no seu perfil' : language === 'en' ? 'Implement these actions to maximize the impact on your profile' : 'Implementa estas acciones para maximizar el impacto en tu perfil'}
                   </p>
                 </div>
