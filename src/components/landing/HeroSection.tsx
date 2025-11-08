@@ -63,7 +63,7 @@ export const HeroSection = () => {
       }} transition={{
         duration: 0.6
       }} className="text-center mb-8">
-          <h1 className={`font-bold mb-4 leading-tight transition-all duration-500 ${viewState === 'initial' ? 'text-4xl md:text-6xl lg:text-7xl' : 'text-3xl md:text-5xl'}`}>
+          <h1 className={`font-bold mb-4 leading-tight transition-all duration-700 ease-out ${viewState === 'initial' ? 'text-4xl md:text-6xl lg:text-7xl' : 'text-3xl md:text-5xl'}`}>
             {t.hero.headline.includes('"Invisíveis"') ? <>
                 {t.hero.headline.split('"Invisíveis"')[0]}
                 <span className="text-gradient-primary">"Invisíveis"</span>
@@ -75,20 +75,58 @@ export const HeroSection = () => {
               </> : t.hero.headline}
           </h1>
 
-          {viewState === 'initial' && <p className="md:text-xl max-w-3xl mx-auto mb-8 text-slate-50 text-lg">
+          {viewState === 'initial' && (
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
+              className="md:text-xl max-w-3xl mx-auto mb-8 text-slate-50 text-lg"
+            >
               {t.hero.description}
-            </p>}
+            </motion.p>
+          )}
 
           {viewState === 'initial'}
         </motion.div>
 
         {/* Conteúdo dinâmico por estado */}
         <div className="max-w-2xl mx-auto">
-          {(viewState === 'initial' || viewState === 'upload') && <UploadZone onFileSelect={handleFileSelect} />}
+          {(viewState === 'initial' || viewState === 'upload') && (
+            <motion.div
+              key="upload"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+            >
+              <UploadZone onFileSelect={handleFileSelect} />
+            </motion.div>
+          )}
 
-          {viewState === 'preview' && uploadedImage && <ImagePreview imageUrl={uploadedImage} onChangeImage={handleChangeImage} onAnalyze={handleAnalyze} />}
+          {viewState === 'preview' && uploadedImage && (
+            <motion.div
+              key="preview"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+            >
+              <ImagePreview imageUrl={uploadedImage} onChangeImage={handleChangeImage} onAnalyze={handleAnalyze} />
+            </motion.div>
+          )}
 
-          {viewState === 'analyzing' && uploadedImage && <AnalysisLoading progress={progress} imageUrl={uploadedImage} onChangeImage={handleChangeImage} />}
+          {viewState === 'analyzing' && uploadedImage && (
+            <motion.div
+              key="analyzing"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+            >
+              <AnalysisLoading progress={progress} imageUrl={uploadedImage} onChangeImage={handleChangeImage} />
+            </motion.div>
+          )}
         </div>
 
         {viewState === 'locked' && <LockedResultModal overallScore={mockScore} onClose={() => setViewState('upload')} />}
