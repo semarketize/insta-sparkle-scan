@@ -1,10 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Instagram, ArrowLeft } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Instagram } from 'lucide-react';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
-import { Button } from '@/components/ui/button';
-import { UnifiedHeader } from '@/components/shared/UnifiedHeader';
+import { DashboardLayout } from '@/components/shared/DashboardLayout';
 import { WhatsAppButton } from '@/components/shared/WhatsAppButton';
 import { ChecklistCard } from '@/components/checklist/ChecklistCard';
 import { CelebrationModal } from '@/components/checklist/CelebrationModal';
@@ -24,7 +22,6 @@ export default function Checklist() {
     toggleChecklistItem,
     checklistProgress
   } = useApp();
-  const navigate = useNavigate();
   const [activeCategory, setActiveCategory] = useState('all');
   const [celebrationModal, setCelebrationModal] = useState<{
     open: boolean;
@@ -61,16 +58,13 @@ export default function Checklist() {
       });
     }
   }, [checklistProgress]);
-  return <div className="min-h-screen bg-gradient-app">
-      <UnifiedHeader />
-
-      <div className="max-w-6xl mx-auto px-4 md:px-6 py-8 md:py-12">
-        {/* Header */}
-        <div className="mb-8">
-          <Button variant="ghost" onClick={() => navigate('/dashboard')} className="text-white hover:text-white/80 mb-4">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            {language === 'pt-BR' ? 'Voltar ao Dashboard' : language === 'en' ? 'Back to Dashboard' : 'Volver al Dashboard'}
-          </Button>
+  
+  return (
+    <DashboardLayout breadcrumbs={[{ label: 'Checklist' }]}>
+      <div className="bg-gradient-app rounded-xl p-6 md:p-8">
+        <div className="max-w-6xl mx-auto">
+          {/* Header */}
+          <div className="mb-8">
 
           <div className="text-center">
             <Instagram className="w-12 h-12 mx-auto mb-4 text-white" />
@@ -111,14 +105,15 @@ export default function Checklist() {
             {filteredItems.sort((a, b) => a.order - b.order).map(item => <ChecklistCard key={item.id} id={item.id} title={item.title[language]} description={item.description[language]} steps={item.steps[language]} importance={item.importance} isCompleted={item.isCompleted || false} onToggle={toggleChecklistItem} />)}
           </div>
         </Tabs>
-
-      </div>
+        </div>
 
       <CelebrationModal open={celebrationModal.open} onClose={() => setCelebrationModal({
-      ...celebrationModal,
-      open: false
-    })} type={celebrationModal.type} categoryName={celebrationModal.categoryName} />
+        ...celebrationModal,
+        open: false
+      })} type={celebrationModal.type} categoryName={celebrationModal.categoryName} />
 
       <WhatsAppButton />
-    </div>;
+      </div>
+    </DashboardLayout>
+  );
 }

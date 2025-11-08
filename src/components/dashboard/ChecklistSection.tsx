@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle2, Circle, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export const ChecklistSection = () => {
   const navigate = useNavigate();
@@ -18,7 +19,12 @@ export const ChecklistSection = () => {
   ];
 
   return (
-    <Card>
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4 }}
+    >
+      <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           ✅ Checklist de Crescimento
@@ -55,6 +61,7 @@ export const ChecklistSection = () => {
         </div>
 
         <Button 
+          variant="gradient"
           className="w-full group"
           onClick={() => navigate('/checklist')}
         >
@@ -63,5 +70,6 @@ export const ChecklistSection = () => {
         </Button>
       </CardContent>
     </Card>
+    </motion.div>
   );
 };

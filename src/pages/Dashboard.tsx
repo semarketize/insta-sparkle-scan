@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { UnifiedHeader } from '@/components/shared/UnifiedHeader';
+import { DashboardLayout } from '@/components/shared/DashboardLayout';
 import { RecentAnalysesSection } from '@/components/dashboard/RecentAnalysesSection';
 import { ChecklistSection } from '@/components/dashboard/ChecklistSection';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -16,6 +16,7 @@ import { AnalysisLoading } from '@/components/avaliador/AnalysisLoading';
 import { LockedResultModal } from '@/components/avaliador/LockedResultModal';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { motion } from 'framer-motion';
 
 type ViewState = 'upload' | 'preview' | 'analyzing' | 'locked';
 
@@ -119,12 +120,15 @@ export default function Dashboard() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background">
-      <UnifiedHeader />
-      
-      <div className="container mx-auto px-4 py-6 space-y-6">
+    <DashboardLayout>
+      <div className="space-y-6">
         {/* Welcome + Quick Stats */}
-        <div className="space-y-4">
+        <motion.div 
+          className="space-y-4"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+        >
           <div>
             <h1 className="text-3xl md:text-4xl font-bold mb-2">
               Olá, {profile?.full_name || profile?.username}! 👋
@@ -187,7 +191,7 @@ export default function Dashboard() {
               </>
             )}
           </div>
-        </div>
+        </motion.div>
 
         {/* Tabs Navigation */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
@@ -281,6 +285,6 @@ export default function Dashboard() {
           />
         )}
       </div>
-    </div>
+    </DashboardLayout>
   );
 }

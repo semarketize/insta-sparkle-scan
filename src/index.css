@@ -46,6 +46,25 @@ All colors MUST be HSL.
 
     --radius: 1rem;
 
+    /* Spacing Scale */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    --spacing-3xl: 4rem;
+
+    /* Typography Scale */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+    --text-4xl: 2.25rem;
+
     --gradient-primary: linear-gradient(to right, hsl(271 91% 65%), hsl(326 78% 57%), hsl(24 95% 53%));
     --gradient-bg: linear-gradient(to bottom right, hsl(222.2 84% 4.9%), hsl(271 81% 27%), hsl(222.2 84% 4.9%));
     --gradient-button: linear-gradient(to right, hsl(271 91% 65%), hsl(326 78% 57%));
@@ -53,8 +72,20 @@ All colors MUST be HSL.
 
     --shadow-elegant: 0 10px 30px -10px hsl(271 91% 65% / 0.3);
     --shadow-glow: 0 0 40px hsl(271 91% 75% / 0.4);
+    --shadow-soft: 0 2px 8px -2px hsl(0 0% 0% / 0.1);
 
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222.2 47.4% 11.2%;
+    --sidebar-primary: 271 91% 65%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 210 40% 96.1%;
+    --sidebar-accent-foreground: 222.2 47.4% 11.2%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+    --sidebar-ring: 271 91% 65%;
   }
 
   .dark {
@@ -85,6 +116,16 @@ All colors MUST be HSL.
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 271 91% 65%;
+
+    /* Sidebar Dark Mode */
+    --sidebar-background: 222.2 84% 4.9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 271 91% 65%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 217.2 32.6% 17.5%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217.2 32.6% 17.5%;
+    --sidebar-ring: 271 91% 65%;
   }
 }
 

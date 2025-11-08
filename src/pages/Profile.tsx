@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { UnifiedHeader } from '@/components/shared/UnifiedHeader';
+import { DashboardLayout } from '@/components/shared/DashboardLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -52,10 +52,8 @@ export default function Profile() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <UnifiedHeader />
-      
-      <div className="container mx-auto px-4 py-8 max-w-2xl">
+    <DashboardLayout breadcrumbs={[{ label: 'Perfil' }]}>
+      <div className="max-w-2xl mx-auto space-y-6">
         <div className="mb-8">
           <h1 className="text-3xl font-bold mb-2">Meu Perfil</h1>
           <p className="text-muted-foreground">
@@ -147,6 +145,6 @@ export default function Profile() {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </DashboardLayout>
   );
 }
