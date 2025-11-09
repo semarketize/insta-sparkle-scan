@@ -57,18 +57,5 @@ export function AppSidebar() {
     }, 100);
   };
   const isCollapsed = state === 'collapsed';
-  return <Sidebar className={isCollapsed ? 'w-16' : 'w-64'} collapsible="icon">
-      
-
-      <SidebarFooter>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton onClick={handleSignOut} className="text-destructive hover:text-destructive hover:bg-destructive/10">
-              <LogOut className="h-5 w-5 flex-shrink-0" />
-              {!isCollapsed && <span>Sair</span>}
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarFooter>
-    </Sidebar>;
+  return;
 }
