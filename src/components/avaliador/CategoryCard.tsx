@@ -76,7 +76,7 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
         opacity: 0,
         height: 0
       }} className="mt-5 space-y-3">
-            {tips.map((tip, index) => <div key={index} className="flex items-start gap-3 bg-muted/40 rounded-lg p-4 border border-border/50">
+            {tips.map((tip, index) => <div key={index} className="flex items-start gap-3 rounded-lg p-4 border border-border/50 bg-violet-100">
                 <div className="flex-shrink-0 w-6 h-6 bg-primary/20 rounded-full flex items-center justify-center">
                   <span className="text-primary font-bold text-sm">✓</span>
                 </div>
