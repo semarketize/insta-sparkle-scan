@@ -80,7 +80,7 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
                 <div className="flex-shrink-0 w-6 h-6 bg-primary/20 rounded-full flex items-center justify-center">
                   <span className="text-primary font-bold text-sm">✓</span>
                 </div>
-                <span className="text-sm text-foreground/90 leading-relaxed">{tip}</span>
+                <span className="text-sm leading-relaxed text-slate-950">{tip}</span>
               </div>)}
           </motion.div>}
       </Card>
