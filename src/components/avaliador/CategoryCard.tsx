@@ -45,7 +45,7 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
             {icon}
           </div>
           <div className="flex-1">
-            <h4 className="text-xl font-bold text-foreground">{title}</h4>
+            <h4 className="text-xl font-bold text-slate-950">{title}</h4>
           </div>
           <div className={`text-xl font-bold px-4 py-2 rounded-lg shadow-sm ${score >= 80 ? 'bg-success/20 text-success border border-success/30' : score >= 60 ? 'bg-warning/20 text-warning border border-warning/30' : 'bg-destructive/20 text-destructive border border-destructive/30'}`}>
             {score}
@@ -56,12 +56,7 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
 
         <p className="text-base mb-5 leading-relaxed text-foreground">{feedback}</p>
 
-        <Button 
-          variant="outline" 
-          size="sm" 
-          onClick={() => setExpanded(!expanded)} 
-          className="w-full border-primary/30 bg-primary/5 hover:bg-primary/10 hover:border-primary/50 text-foreground font-semibold transition-all"
-        >
+        <Button variant="outline" size="sm" onClick={() => setExpanded(!expanded)} className="w-full border-primary/30 bg-primary/5 hover:bg-primary/10 hover:border-primary/50 text-foreground font-semibold transition-all">
           {expanded ? <>
               <ChevronUp className="w-5 h-5 mr-2 text-primary" />
               Ocultar dicas
