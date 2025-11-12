@@ -45,7 +45,7 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
             {icon}
           </div>
           <div className="flex-1">
-            <h4 className="text-xl font-bold text-slate-950">{title}</h4>
+            <h4 className="text-xl font-bold text-foreground">{title}</h4>
           </div>
           <div className={`text-xl font-bold px-4 py-2 rounded-lg shadow-sm ${score >= 80 ? 'bg-success/20 text-success border border-success/30' : score >= 60 ? 'bg-warning/20 text-warning border border-warning/30' : 'bg-destructive/20 text-destructive border border-destructive/30'}`}>
             {score}
@@ -54,14 +54,19 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
 
         <Progress value={score} className="mb-5 h-3" />
 
-        <p className="text-base mb-5 leading-relaxed text-slate-950">{feedback}</p>
+        <p className="text-base mb-5 leading-relaxed text-foreground">{feedback}</p>
 
-        <Button variant="ghost" size="sm" onClick={() => setExpanded(!expanded)} className="w-full hover:bg-primary/10 text-foreground font-medium">
+        <Button 
+          variant="outline" 
+          size="sm" 
+          onClick={() => setExpanded(!expanded)} 
+          className="w-full border-primary/30 bg-primary/5 hover:bg-primary/10 hover:border-primary/50 text-foreground font-semibold transition-all"
+        >
           {expanded ? <>
-              <ChevronUp className="w-5 h-5 mr-2" />
+              <ChevronUp className="w-5 h-5 mr-2 text-primary" />
               Ocultar dicas
             </> : <>
-              <ChevronDown className="w-5 h-5 mr-2" />
+              <ChevronDown className="w-5 h-5 mr-2 text-primary" />
               Ver {tips.length} dicas práticas
             </>}
         </Button>
@@ -76,11 +81,11 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
         opacity: 0,
         height: 0
       }} className="mt-5 space-y-3">
-            {tips.map((tip, index) => <div key={index} className="flex items-start gap-3 rounded-lg p-4 border border-border/50 bg-violet-100">
-                <div className="flex-shrink-0 w-6 h-6 bg-primary/20 rounded-full flex items-center justify-center">
+            {tips.map((tip, index) => <div key={index} className="flex items-start gap-3 rounded-lg p-4 border border-primary/20 bg-primary/5 hover:bg-primary/10 transition-colors">
+                <div className="flex-shrink-0 w-6 h-6 bg-primary/20 rounded-full flex items-center justify-center border border-primary/30">
                   <span className="text-primary font-bold text-sm">✓</span>
                 </div>
-                <span className="text-sm leading-relaxed text-slate-950">{tip}</span>
+                <span className="text-sm leading-relaxed text-foreground">{tip}</span>
               </div>)}
           </motion.div>}
       </Card>
