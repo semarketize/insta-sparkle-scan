@@ -54,7 +54,7 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
 
         <Progress value={score} className="mb-5 h-3" />
 
-        <p className="text-base mb-5 leading-relaxed text-foreground">{feedback}</p>
+        <p className="text-base mb-5 leading-relaxed text-slate-950">{feedback}</p>
 
         <Button variant="outline" size="sm" onClick={() => setExpanded(!expanded)} className="w-full border-primary/30 bg-primary/5 hover:bg-primary/10 hover:border-primary/50 text-foreground font-semibold transition-all">
           {expanded ? <>
