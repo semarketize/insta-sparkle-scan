@@ -87,10 +87,16 @@ export const RecentAnalysesSection = () => {
       />
     );
   }
-  const getScoreBadgeColor = (score: number) => {
-    if (score >= 80) return 'bg-green-500 hover:bg-green-600';
-    if (score >= 60) return 'bg-yellow-500 hover:bg-yellow-600';
-    return 'bg-red-500 hover:bg-red-600';
+  const getScoreBadgeVariant = (score: number): "success" | "warning" | "danger" => {
+    if (score >= 80) return 'success';
+    if (score >= 60) return 'warning';
+    return 'danger';
+  };
+
+  const getScoreLabel = (score: number) => {
+    if (score >= 80) return 'Excelente';
+    if (score >= 60) return 'Bom';
+    return 'Precisa Melhorar';
   };
   return (
     <motion.div
@@ -114,7 +120,7 @@ export const RecentAnalysesSection = () => {
                 transition={{ duration: 0.3, delay: index * 0.1 }}
               >
                 <Card 
-                  className="group cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] border-2 border-primary/20 hover:border-primary/40" 
+                  className="group cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] border border-border hover:border-primary/50 bg-card overflow-hidden" 
                   onClick={() => navigate(`/analysis/${analysis.id}`)}
                   role="button"
                   tabIndex={0}
@@ -126,31 +132,44 @@ export const RecentAnalysesSection = () => {
                   }}
                   aria-label={`Ver análise com pontuação ${analysis.overall_score} de ${formatDistanceToNow(new Date(analysis.created_at), { addSuffix: true, locale: ptBR })}`}
                 >
-              <CardContent className="pt-4 pb-4 relative">
-                {/* Badge de score no canto */}
-                <Badge className={`absolute top-3 right-3 ${getScoreBadgeColor(analysis.overall_score)} text-white font-bold px-2 py-1 shadow-md`}>
-                  {analysis.overall_score}
-                </Badge>
-
-                <div className="mb-4 pt-2">
-                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary via-primary to-primary/70 flex items-center justify-center mb-2 shadow-lg group-hover:shadow-glow transition-all">
-                    <span className="text-white font-bold text-2xl">{analysis.overall_score}</span>
+              <CardContent className="p-6 space-y-4">
+                {/* Score Principal com Badge de Status */}
+                <div className="flex items-start justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className="relative">
+                      <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary/20 via-primary/10 to-transparent flex items-center justify-center border border-primary/20 group-hover:border-primary/40 transition-all">
+                        <div className="text-center">
+                          <div className="text-3xl font-bold text-foreground">{analysis.overall_score}</div>
+                          <div className="text-[10px] text-muted-foreground font-medium">SCORE</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex flex-col gap-2">
+                      <Badge variant={getScoreBadgeVariant(analysis.overall_score)} className="w-fit">
+                        {getScoreLabel(analysis.overall_score)}
+                      </Badge>
+                      <p className="text-sm text-muted-foreground">
+                        {formatDistanceToNow(new Date(analysis.created_at), {
+                          addSuffix: true,
+                          locale: ptBR
+                        })}
+                      </p>
+                    </div>
                   </div>
-                  <p className="text-xs text-muted-foreground font-medium">
-                    {formatDistanceToNow(new Date(analysis.created_at), {
-                      addSuffix: true,
-                      locale: ptBR
-                    })}
-                  </p>
+
+                  <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
                 </div>
 
-                <div className="space-y-1.5">
-                  <p className="text-sm font-semibold text-foreground">8 categorias analisadas</p>
-                  <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <span className="flex items-center gap-1">
-                      💎 <span className="font-medium">{analysis.coins_spent} coin</span>
-                    </span>
-                    <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                {/* Informações Secundárias */}
+                <div className="flex items-center justify-between pt-4 border-t border-border">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <div className="w-2 h-2 rounded-full bg-primary/60"></div>
+                    <span>8 categorias analisadas</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-sm font-medium text-foreground">
+                    <span className="text-base">💎</span>
+                    <span>{analysis.coins_spent} coin</span>
                   </div>
                 </div>
               </CardContent>
