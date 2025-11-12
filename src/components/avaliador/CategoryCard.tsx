@@ -56,7 +56,7 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
 
         <p className="text-base mb-5 leading-relaxed text-slate-950">{feedback}</p>
 
-        <Button variant="outline" size="sm" onClick={() => setExpanded(!expanded)} className="w-full border-primary/30 bg-primary/5 hover:bg-primary/10 hover:border-primary/50 text-foreground font-semibold transition-all">
+        <Button variant="outline" size="sm" onClick={() => setExpanded(!expanded)} className="w-full border-primary/30 hover:border-primary/50 text-foreground font-semibold transition-all bg-purple-700 hover:bg-purple-600">
           {expanded ? <>
               <ChevronUp className="w-5 h-5 mr-2 text-primary" />
               Ocultar dicas
