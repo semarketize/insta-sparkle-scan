@@ -78,32 +78,27 @@ export const RecentAnalysesSection = () => {
       </Card>;
   }
   if (analyses.length === 0) {
-    return (
-      <EmptyState
-        icon={TrendingUp}
-        title="Nenhuma avaliação ainda"
-        description="Comece sua jornada de crescimento fazendo sua primeira avaliação de perfil do Instagram."
-        iconColor="text-primary"
-      />
-    );
+    return <EmptyState icon={TrendingUp} title="Nenhuma avaliação ainda" description="Comece sua jornada de crescimento fazendo sua primeira avaliação de perfil do Instagram." iconColor="text-primary" />;
   }
   const getScoreBadgeVariant = (score: number): "success" | "warning" | "danger" => {
     if (score >= 80) return 'success';
     if (score >= 60) return 'warning';
     return 'danger';
   };
-
   const getScoreLabel = (score: number) => {
     if (score >= 80) return 'Excelente';
     if (score >= 60) return 'Bom';
     return 'Precisa Melhorar';
   };
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
+  return <motion.div initial={{
+    opacity: 0,
+    y: 20
+  }} animate={{
+    opacity: 1,
+    y: 0
+  }} transition={{
+    duration: 0.5
+  }}>
       <Card className="border-2 border-primary/10 shadow-lg">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-xl">
@@ -112,26 +107,25 @@ export const RecentAnalysesSection = () => {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {analyses.map((analysis, index) => (
-              <motion.div
-                key={analysis.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: index * 0.1 }}
-              >
-                <Card 
-                  className="group cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] border border-border hover:border-primary/50 bg-card overflow-hidden" 
-                  onClick={() => navigate(`/analysis/${analysis.id}`)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      navigate(`/analysis/${analysis.id}`);
-                    }
-                  }}
-                  aria-label={`Ver análise com pontuação ${analysis.overall_score} de ${formatDistanceToNow(new Date(analysis.created_at), { addSuffix: true, locale: ptBR })}`}
-                >
+            {analyses.map((analysis, index) => <motion.div key={analysis.id} initial={{
+            opacity: 0,
+            y: 20
+          }} animate={{
+            opacity: 1,
+            y: 0
+          }} transition={{
+            duration: 0.3,
+            delay: index * 0.1
+          }}>
+                <Card className="group cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] border border-border hover:border-primary/50 bg-card overflow-hidden" onClick={() => navigate(`/analysis/${analysis.id}`)} role="button" tabIndex={0} onKeyDown={e => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                navigate(`/analysis/${analysis.id}`);
+              }
+            }} aria-label={`Ver análise com pontuação ${analysis.overall_score} de ${formatDistanceToNow(new Date(analysis.created_at), {
+              addSuffix: true,
+              locale: ptBR
+            })}`}>
               <CardContent className="p-6 space-y-4">
                 {/* Score Principal com Badge de Status */}
                 <div className="flex items-start justify-between">
@@ -167,38 +161,21 @@ export const RecentAnalysesSection = () => {
                     <div className="w-2 h-2 rounded-full bg-primary/60"></div>
                     <span>8 categorias analisadas</span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-sm font-medium text-foreground">
-                    <span className="text-base">💎</span>
-                    <span>{analysis.coins_spent} coin</span>
-                  </div>
+                  
                 </div>
               </CardContent>
             </Card>
-          </motion.div>
-        ))}
+          </motion.div>)}
           </div>
           
-          {analyses.length >= 3 && !showAll && (
-            <Button 
-              variant="gradient" 
-              className="w-full" 
-              onClick={() => setShowAll(true)}
-            >
+          {analyses.length >= 3 && !showAll && <Button variant="gradient" className="w-full" onClick={() => setShowAll(true)}>
               Ver todas as avaliações
-            </Button>
-          )}
+            </Button>}
           
-          {showAll && analyses.length > 3 && (
-            <Button 
-              variant="outline" 
-              className="w-full" 
-              onClick={() => setShowAll(false)}
-            >
+          {showAll && analyses.length > 3 && <Button variant="outline" className="w-full" onClick={() => setShowAll(false)}>
               Mostrar menos
-            </Button>
-          )}
+            </Button>}
         </CardContent>
       </Card>
-    </motion.div>
-  );
+    </motion.div>;
 };
