@@ -136,10 +136,10 @@ export const RecentAnalysesSection = () => {
                 {/* Score Principal com Badge de Status */}
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="relative">
+                      <div className="relative">
                       <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary/20 via-primary/10 to-transparent flex items-center justify-center border border-primary/20 group-hover:border-primary/40 transition-all">
                         <div className="text-center">
-                          <div className="text-3xl font-bold text-foreground">{analysis.overall_score}</div>
+                          <div className="text-3xl font-bold text-purple-900 dark:text-purple-400">{analysis.overall_score}</div>
                           <div className="text-[10px] text-muted-foreground font-medium">SCORE</div>
                         </div>
                       </div>
