@@ -136,7 +136,7 @@ export default function Dashboard() {
           </div>
 
           {/* Quick Stats Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-3 gap-3 sm:gap-4">
             {isLoadingStats ? (
               <>
                 {[1, 2, 3].map((i) => (
@@ -154,37 +154,37 @@ export default function Dashboard() {
             ) : (
               <>
                 <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
-                  <CardContent className="p-4 flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-full bg-gradient-button flex items-center justify-center">
-                      <Coins className="h-6 w-6 text-white" />
+                  <CardContent className="p-3 sm:p-4 flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-button flex items-center justify-center shrink-0">
+                      <Coins className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                     </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">Coins Disponíveis</p>
-                      <p className="text-2xl font-bold text-primary">{coinsBalance}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
-                  <CardContent className="p-4 flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center">
-                      <TrendingUp className="h-6 w-6 text-white" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">Avaliações</p>
-                      <p className="text-2xl font-bold">5</p>
+                    <div className="text-center sm:text-left">
+                      <p className="text-xs sm:text-sm text-muted-foreground">Coins</p>
+                      <p className="text-xl sm:text-2xl font-bold text-primary">{coinsBalance}</p>
                     </div>
                   </CardContent>
                 </Card>
 
                 <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
-                  <CardContent className="p-4 flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
-                      <CheckSquare className="h-6 w-6 text-white" />
+                  <CardContent className="p-3 sm:p-4 flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center shrink-0">
+                      <TrendingUp className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                     </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">Checklist</p>
-                      <p className="text-2xl font-bold">60%</p>
+                    <div className="text-center sm:text-left">
+                      <p className="text-xs sm:text-sm text-muted-foreground">Avaliações</p>
+                      <p className="text-xl sm:text-2xl font-bold">5</p>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+                  <CardContent className="p-3 sm:p-4 flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shrink-0">
+                      <CheckSquare className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
+                    </div>
+                    <div className="text-center sm:text-left">
+                      <p className="text-xs sm:text-sm text-muted-foreground">Checklist</p>
+                      <p className="text-xl sm:text-2xl font-bold">60%</p>
                     </div>
                   </CardContent>
                 </Card>
