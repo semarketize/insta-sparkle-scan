@@ -15,15 +15,15 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
   const {
     t
   } = useApp();
-  return <Card className="bg-card-glass border-2 border-purple-200 rounded-2xl p-6 md:p-8 mb-8">
+    return <Card className="bg-card-glass border-2 border-purple-200 rounded-2xl p-6 md:p-8 mb-8">
       <div className="mb-4 flex justify-center">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/20 bg-violet-900">
           <span className="text-lg">📸</span>
-          <span className="text-sm font-medium text-slate-50">Prévia da Imagem</span>
+          <span className="text-sm font-medium text-slate-50">{t.dashboard.imagePreview.title}</span>
         </div>
       </div>
       <div className="relative mb-6">
-        <img src={imageUrl} className="max-w-full md:max-w-md mx-auto rounded-lg shadow-lg border-2 border-purple-200" alt="Preview do perfil" />
+        <img src={imageUrl} className="max-w-full md:max-w-md mx-auto rounded-lg shadow-lg border-2 border-purple-200" alt={t.dashboard.imagePreview.alt} />
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">

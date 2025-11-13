@@ -205,6 +205,59 @@ export const translations = {
       }
     },
     
+    dashboard: {
+      greeting: 'Olá, {name}! 👋',
+      stats: {
+        coins: 'Coins',
+        evaluations: 'Avaliações',
+        checklist: 'Checklist',
+      },
+      tabs: {
+        dashboard: 'Dashboard',
+        checklist: 'Checklist',
+        history: 'Histórico',
+      },
+      newEvaluation: {
+        title: '📸 Fazer Nova Avaliação',
+        description: 'Faça upload de uma captura de tela do seu perfil do Instagram',
+        noCoins: 'Você precisa de coins para fazer uma avaliação',
+        noCoinsMessage: 'Ops! Você não tem coins suficientes para fazer uma avaliação. Adquira um pacote para continuar!',
+        viewPlans: 'Ver Planos de Coins',
+      },
+      recentAnalyses: {
+        title: '📊 Histórico de Avaliações',
+        empty: {
+          title: 'Nenhuma avaliação ainda',
+          description: 'Comece sua jornada de crescimento fazendo sua primeira avaliação de perfil do Instagram.',
+        },
+        scores: {
+          excellent: 'Excelente',
+          good: 'Bom',
+          needsImprovement: 'Precisa Melhorar',
+        },
+        categoriesAnalyzed: 'categorias analisadas',
+        viewAll: 'Ver todas as avaliações',
+        showLess: 'Mostrar menos',
+        loadError: 'Erro ao carregar histórico',
+      },
+      checklistSection: {
+        title: '✅ Checklist de Crescimento',
+        description: 'Acompanhe seu progresso na otimização do perfil',
+        overallProgress: 'Progresso Geral',
+        viewComplete: 'Ver Checklist Completo',
+      },
+      imagePreview: {
+        title: 'Prévia da Imagem',
+        alt: 'Preview do perfil',
+      },
+      toasts: {
+        needCoins: 'Você precisa de coins para fazer análises!',
+        insufficientCoins: 'Você não tem coins suficientes!',
+        analysisComplete: 'Análise concluída! Você agora tem {coins} coins',
+        analysisError: 'Erro ao processar análise. Tente novamente.',
+      }
+    },
+    
     button: {
       changeImage: 'Trocar Imagem',
       analyzeNow: 'Analisar Meu Perfil Agora',
@@ -450,6 +503,59 @@ export const translations = {
       }
     },
     
+    dashboard: {
+      greeting: 'Hello, {name}! 👋',
+      stats: {
+        coins: 'Coins',
+        evaluations: 'Evaluations',
+        checklist: 'Checklist',
+      },
+      tabs: {
+        dashboard: 'Dashboard',
+        checklist: 'Checklist',
+        history: 'History',
+      },
+      newEvaluation: {
+        title: '📸 New Evaluation',
+        description: 'Upload a screenshot of your Instagram profile',
+        noCoins: 'You need coins to make an evaluation',
+        noCoinsMessage: 'Oops! You don\'t have enough coins to make an evaluation. Get a package to continue!',
+        viewPlans: 'View Coin Plans',
+      },
+      recentAnalyses: {
+        title: '📊 Evaluation History',
+        empty: {
+          title: 'No evaluations yet',
+          description: 'Start your growth journey by making your first Instagram profile evaluation.',
+        },
+        scores: {
+          excellent: 'Excellent',
+          good: 'Good',
+          needsImprovement: 'Needs Improvement',
+        },
+        categoriesAnalyzed: 'categories analyzed',
+        viewAll: 'View all evaluations',
+        showLess: 'Show less',
+        loadError: 'Error loading history',
+      },
+      checklistSection: {
+        title: '✅ Growth Checklist',
+        description: 'Track your progress in profile optimization',
+        overallProgress: 'Overall Progress',
+        viewComplete: 'View Complete Checklist',
+      },
+      imagePreview: {
+        title: 'Image Preview',
+        alt: 'Profile preview',
+      },
+      toasts: {
+        needCoins: 'You need coins to make analyses!',
+        insufficientCoins: 'You don\'t have enough coins!',
+        analysisComplete: 'Analysis completed! You now have {coins} coins',
+        analysisError: 'Error processing analysis. Please try again.',
+      }
+    },
+    
     button: {
       changeImage: 'Change Image',
       analyzeNow: 'Analyze My Profile Now',
@@ -692,6 +798,59 @@ export const translations = {
         alto: 'Alto Impacto',
         médio: 'Impacto Medio',
         baixo: 'Bajo Impacto'
+      }
+    },
+    
+    dashboard: {
+      greeting: '¡Hola, {name}! 👋',
+      stats: {
+        coins: 'Coins',
+        evaluations: 'Evaluaciones',
+        checklist: 'Checklist',
+      },
+      tabs: {
+        dashboard: 'Dashboard',
+        checklist: 'Checklist',
+        history: 'Historial',
+      },
+      newEvaluation: {
+        title: '📸 Nueva Evaluación',
+        description: 'Sube una captura de pantalla de tu perfil de Instagram',
+        noCoins: 'Necesitas coins para hacer una evaluación',
+        noCoinsMessage: '¡Ups! No tienes suficientes coins para hacer una evaluación. ¡Adquiere un paquete para continuar!',
+        viewPlans: 'Ver Planes de Coins',
+      },
+      recentAnalyses: {
+        title: '📊 Historial de Evaluaciones',
+        empty: {
+          title: 'Aún no hay evaluaciones',
+          description: 'Comienza tu viaje de crecimiento haciendo tu primera evaluación de perfil de Instagram.',
+        },
+        scores: {
+          excellent: 'Excelente',
+          good: 'Bueno',
+          needsImprovement: 'Necesita Mejorar',
+        },
+        categoriesAnalyzed: 'categorías analizadas',
+        viewAll: 'Ver todas las evaluaciones',
+        showLess: 'Mostrar menos',
+        loadError: 'Error al cargar historial',
+      },
+      checklistSection: {
+        title: '✅ Checklist de Crecimiento',
+        description: 'Sigue tu progreso en la optimización del perfil',
+        overallProgress: 'Progreso General',
+        viewComplete: 'Ver Checklist Completo',
+      },
+      imagePreview: {
+        title: 'Vista Previa de la Imagen',
+        alt: 'Vista previa del perfil',
+      },
+      toasts: {
+        needCoins: '¡Necesitas coins para hacer análisis!',
+        insufficientCoins: '¡No tienes suficientes coins!',
+        analysisComplete: '¡Análisis completado! Ahora tienes {coins} coins',
+        analysisError: 'Error al procesar el análisis. Inténtalo de nuevo.',
       }
     },
     
