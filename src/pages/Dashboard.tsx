@@ -22,9 +22,7 @@ export default function Dashboard() {
   const {
     coinsBalance,
     profile,
-    refreshCoinsBalance,
-    t,
-    language
+    refreshCoinsBalance
   } = useApp();
   const navigate = useNavigate();
   const [viewState, setViewState] = useState<ViewState>('upload');
@@ -42,7 +40,7 @@ export default function Dashboard() {
   };
   const handleAnalyze = async () => {
     if (coinsBalance < 1) {
-      toast.error(t.dashboard.toasts.needCoins);
+      toast.error('Você precisa de coins para fazer análises!');
       setViewState('locked');
       return;
     }
@@ -79,7 +77,7 @@ export default function Dashboard() {
       if (error) {
         const errorMessage = typeof error === 'object' && error !== null && 'message' in error ? String(error.message) : String(error);
         if (errorMessage.includes('402') || errorMessage.includes('Coins insuficientes')) {
-          toast.error(t.dashboard.toasts.insufficientCoins);
+          toast.error('Você não tem coins suficientes!');
           setViewState('locked');
           return;
         }
@@ -87,13 +85,13 @@ export default function Dashboard() {
       }
       setProgress(100);
       await refreshCoinsBalance();
-      toast.success(t.dashboard.toasts.analysisComplete.replace('{coins}', data.coins_remaining));
+      toast.success(`Análise concluída! Você agora tem ${data.coins_remaining} coins`);
       setTimeout(() => {
         navigate(`/analysis/${data.analysis_id}`);
       }, 1500);
     } catch (error) {
       console.error('Erro na análise:', error);
-      toast.error(t.dashboard.toasts.analysisError);
+      toast.error('Erro ao processar análise. Tente novamente.');
       setViewState('upload');
       setUploadedImage(null);
       setProgress(0);
@@ -123,7 +121,7 @@ export default function Dashboard() {
       }}>
           <div>
             <h1 className="text-3xl md:text-4xl font-bold mb-2">
-              {t.dashboard.greeting.replace('{name}', profile?.full_name || profile?.username || '')}
+              Olá, {profile?.full_name || profile?.username}! 👋
             </h1>
           </div>
 
@@ -146,7 +144,7 @@ export default function Dashboard() {
                       <Coins className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                     </div>
                     <div className="text-center sm:text-left">
-                      <p className="text-xs sm:text-sm text-muted-foreground">{t.dashboard.stats.coins}</p>
+                      <p className="text-xs sm:text-sm text-muted-foreground">Coins</p>
                       <p className="text-xl sm:text-2xl font-bold text-primary">{coinsBalance}</p>
                     </div>
                   </CardContent>
@@ -158,7 +156,7 @@ export default function Dashboard() {
                       <TrendingUp className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                     </div>
                     <div className="text-center sm:text-left">
-                      <p className="text-xs sm:text-sm text-muted-foreground">{t.dashboard.stats.evaluations}</p>
+                      <p className="text-xs sm:text-sm text-muted-foreground">Avaliações</p>
                       <p className="text-xl sm:text-2xl font-bold">5</p>
                     </div>
                   </CardContent>
@@ -170,7 +168,7 @@ export default function Dashboard() {
                       <CheckSquare className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                     </div>
                     <div className="text-center sm:text-left">
-                      <p className="text-xs sm:text-sm text-muted-foreground">{t.dashboard.stats.checklist}</p>
+                      <p className="text-xs sm:text-sm text-muted-foreground">Checklist</p>
                       <p className="text-xl sm:text-2xl font-bold">60%</p>
                     </div>
                   </CardContent>
@@ -183,13 +181,13 @@ export default function Dashboard() {
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="grid w-full max-w-md grid-cols-3 h-12">
             <TabsTrigger value="dashboard" className="text-sm font-semibold">
-              {t.dashboard.tabs.dashboard}
+              Dashboard
             </TabsTrigger>
             <TabsTrigger value="checklist" className="text-sm font-semibold">
-              {t.dashboard.tabs.checklist}
+              Checklist
             </TabsTrigger>
             <TabsTrigger value="historico" className="text-sm font-semibold">
-              {t.dashboard.tabs.history}
+              Histórico
             </TabsTrigger>
           </TabsList>
 

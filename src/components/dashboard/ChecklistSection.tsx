@@ -4,11 +4,9 @@ import { Progress } from '@/components/ui/progress';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle2, Circle, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { useApp } from '@/context/AppContext';
 
 export const ChecklistSection = () => {
   const navigate = useNavigate();
-  const { t } = useApp();
   
   // Mock data - em produção viria do banco de dados
   const progress = 60;
@@ -29,16 +27,16 @@ export const ChecklistSection = () => {
       <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          {t.dashboard.checklistSection.title}
+          ✅ Checklist de Crescimento
         </CardTitle>
         <CardDescription>
-          {t.dashboard.checklistSection.description}
+          Acompanhe seu progresso na otimização do perfil
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-2">
           <div className="flex items-center justify-between text-sm">
-            <span className="font-medium">{t.dashboard.checklistSection.overallProgress}</span>
+            <span className="font-medium">Progresso Geral</span>
             <span className="text-muted-foreground">{progress}%</span>
           </div>
           <Progress value={progress} className="h-2" />
@@ -67,7 +65,7 @@ export const ChecklistSection = () => {
           className="w-full group"
           onClick={() => navigate('/checklist')}
         >
-          {t.dashboard.checklistSection.viewComplete}
+          Ver Checklist Completo
           <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
         </Button>
       </CardContent>

@@ -8,11 +8,9 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader2, ImageIcon, ChevronRight, TrendingUp } from 'lucide-react';
 import { format, formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import type { Locale } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { motion } from 'framer-motion';
-import { useApp } from '@/context/AppContext';
 interface Analysis {
   id: string;
   overall_score: number;
@@ -24,7 +22,6 @@ export const RecentAnalysesSection = () => {
   const {
     toast
   } = useToast();
-  const { t, language } = useApp();
   const [analyses, setAnalyses] = useState<Analysis[]>([]);
   const [loading, setLoading] = useState(true);
   const [showAll, setShowAll] = useState(false);
@@ -43,7 +40,7 @@ export const RecentAnalysesSection = () => {
       setAnalyses(data || []);
     } catch (error: any) {
       toast({
-        title: t.dashboard.recentAnalyses.loadError,
+        title: 'Erro ao carregar histórico',
         description: error.message,
         variant: 'destructive'
       });
@@ -57,10 +54,10 @@ export const RecentAnalysesSection = () => {
     }
   }, [showAll]);
   if (loading) {
-      <Card className="border-2 border-primary/10 shadow-lg">
+    return <Card className="border-2 border-primary/10 shadow-lg">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-xl">
-            {t.dashboard.recentAnalyses.title}
+            📊 Histórico de Avaliações
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -81,7 +78,7 @@ export const RecentAnalysesSection = () => {
       </Card>;
   }
   if (analyses.length === 0) {
-    return <EmptyState icon={TrendingUp} title={t.dashboard.recentAnalyses.empty.title} description={t.dashboard.recentAnalyses.empty.description} iconColor="text-primary" />;
+    return <EmptyState icon={TrendingUp} title="Nenhuma avaliação ainda" description="Comece sua jornada de crescimento fazendo sua primeira avaliação de perfil do Instagram." iconColor="text-primary" />;
   }
   const getScoreBadgeVariant = (score: number): "success" | "warning" | "danger" => {
     if (score >= 80) return 'success';
@@ -89,21 +86,23 @@ export const RecentAnalysesSection = () => {
     return 'danger';
   };
   const getScoreLabel = (score: number) => {
-    if (score >= 80) return t.dashboard.recentAnalyses.scores.excellent;
-    if (score >= 60) return t.dashboard.recentAnalyses.scores.good;
-    return t.dashboard.recentAnalyses.scores.needsImprovement;
+    if (score >= 80) return 'Excelente';
+    if (score >= 60) return 'Bom';
+    return 'Precisa Melhorar';
   };
-  
-  // Locale map for date-fns
-  const locales: { [key: string]: Locale } = {
-    'pt-BR': ptBR,
-    'en': ptBR, // You might want to import enUS from 'date-fns/locale'
-    'es': ptBR  // You might want to import es from 'date-fns/locale'
-  };
+  return <motion.div initial={{
+    opacity: 0,
+    y: 20
+  }} animate={{
+    opacity: 1,
+    y: 0
+  }} transition={{
+    duration: 0.5
+  }}>
       <Card className="border-2 border-primary/10 shadow-lg">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-xl">
-            {t.dashboard.recentAnalyses.title}
+            📊 Histórico de Avaliações
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -125,7 +124,7 @@ export const RecentAnalysesSection = () => {
               }
             }} aria-label={`Ver análise com pontuação ${analysis.overall_score} de ${formatDistanceToNow(new Date(analysis.created_at), {
               addSuffix: true,
-              locale: locales[language] || ptBR
+              locale: ptBR
             })}`}>
               <CardContent className="p-6 space-y-4">
                 {/* Score Principal com Badge de Status */}
@@ -147,7 +146,7 @@ export const RecentAnalysesSection = () => {
                       <p className="text-sm text-muted-foreground">
                         {formatDistanceToNow(new Date(analysis.created_at), {
                           addSuffix: true,
-                          locale: locales[language] || ptBR
+                          locale: ptBR
                         })}
                       </p>
                     </div>
@@ -160,7 +159,7 @@ export const RecentAnalysesSection = () => {
                 <div className="flex items-center justify-between pt-4 border-t border-border">
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <div className="w-2 h-2 rounded-full bg-primary/60"></div>
-                    <span>8 {t.dashboard.recentAnalyses.categoriesAnalyzed}</span>
+                    <span>8 categorias analisadas</span>
                   </div>
                   
                 </div>
@@ -170,12 +169,13 @@ export const RecentAnalysesSection = () => {
           </div>
           
           {analyses.length >= 3 && !showAll && <Button variant="gradient" className="w-full" onClick={() => setShowAll(true)}>
-              {t.dashboard.recentAnalyses.viewAll}
+              Ver todas as avaliações
             </Button>}
           
           {showAll && analyses.length > 3 && <Button variant="outline" className="w-full" onClick={() => setShowAll(false)}>
-              {t.dashboard.recentAnalyses.showLess}
+              Mostrar menos
             </Button>}
         </CardContent>
       </Card>
+    </motion.div>;
 };
