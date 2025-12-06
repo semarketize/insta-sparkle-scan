@@ -64,13 +64,56 @@ serve(async (req) => {
 
     const { imageBase64 } = await req.json();
     
-    const fileName = `${user.id}/${Date.now()}.png`;
-    const imageBuffer = Uint8Array.from(atob(imageBase64.split(',')[1]), c => c.charCodeAt(0));
+    if (!imageBase64 || typeof imageBase64 !== 'string') {
+      return new Response(JSON.stringify({ error: 'Imagem não fornecida' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Extract base64 data
+    const base64Parts = imageBase64.split(',');
+    const base64Data = base64Parts.length > 1 ? base64Parts[1] : base64Parts[0];
+    
+    let imageBuffer: Uint8Array;
+    try {
+      imageBuffer = Uint8Array.from(atob(base64Data), c => c.charCodeAt(0));
+    } catch {
+      return new Response(JSON.stringify({ error: 'Formato de imagem inválido' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Validate file size (max 5MB)
+    const MAX_FILE_SIZE = 5 * 1024 * 1024;
+    if (imageBuffer.length > MAX_FILE_SIZE) {
+      return new Response(JSON.stringify({ error: 'Imagem muito grande. Máximo 5MB.' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Validate image type by checking magic bytes
+    const isPNG = imageBuffer[0] === 0x89 && imageBuffer[1] === 0x50 && imageBuffer[2] === 0x4E && imageBuffer[3] === 0x47;
+    const isJPEG = imageBuffer[0] === 0xFF && imageBuffer[1] === 0xD8 && imageBuffer[2] === 0xFF;
+    const isWebP = imageBuffer[8] === 0x57 && imageBuffer[9] === 0x45 && imageBuffer[10] === 0x42 && imageBuffer[11] === 0x50;
+    
+    if (!isPNG && !isJPEG && !isWebP) {
+      return new Response(JSON.stringify({ error: 'Formato de imagem não suportado. Use PNG, JPEG ou WebP.' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const extension = isPNG ? 'png' : isJPEG ? 'jpg' : 'webp';
+    const contentType = isPNG ? 'image/png' : isJPEG ? 'image/jpeg' : 'image/webp';
+    const fileName = `${user.id}/${Date.now()}.${extension}`;
     
     const { data: uploadData, error: uploadError } = await supabase.storage
       .from('analysis-screenshots')
       .upload(fileName, imageBuffer, {
-        contentType: 'image/png',
+        contentType: contentType,
         upsert: false,
       });
 
