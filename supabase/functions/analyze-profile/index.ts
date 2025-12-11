@@ -106,6 +106,80 @@ serve(async (req) => {
       });
     }
 
+    // Validate image dimensions by parsing headers
+    let width = 0;
+    let height = 0;
+    
+    if (isPNG) {
+      // PNG: width at bytes 16-19, height at bytes 20-23 (big endian)
+      if (imageBuffer.length >= 24) {
+        width = (imageBuffer[16] << 24) | (imageBuffer[17] << 16) | (imageBuffer[18] << 8) | imageBuffer[19];
+        height = (imageBuffer[20] << 24) | (imageBuffer[21] << 16) | (imageBuffer[22] << 8) | imageBuffer[23];
+      }
+    } else if (isJPEG) {
+      // JPEG: scan for SOF0/SOF2 markers to find dimensions
+      let offset = 2;
+      while (offset < imageBuffer.length - 9) {
+        if (imageBuffer[offset] === 0xFF) {
+          const marker = imageBuffer[offset + 1];
+          // SOF0 (0xC0) or SOF2 (0xC2) contain dimensions
+          if (marker === 0xC0 || marker === 0xC2) {
+            height = (imageBuffer[offset + 5] << 8) | imageBuffer[offset + 6];
+            width = (imageBuffer[offset + 7] << 8) | imageBuffer[offset + 8];
+            break;
+          }
+          // Skip to next marker
+          const segmentLength = (imageBuffer[offset + 2] << 8) | imageBuffer[offset + 3];
+          offset += 2 + segmentLength;
+        } else {
+          offset++;
+        }
+      }
+    } else if (isWebP) {
+      // WebP: check VP8 or VP8L chunk for dimensions
+      if (imageBuffer.length >= 30) {
+        // Check for VP8 (lossy) at offset 12
+        if (imageBuffer[12] === 0x56 && imageBuffer[13] === 0x50 && imageBuffer[14] === 0x38 && imageBuffer[15] === 0x20) {
+          // VP8 format: dimensions at bytes 26-29
+          width = ((imageBuffer[26] | (imageBuffer[27] << 8)) & 0x3FFF);
+          height = ((imageBuffer[28] | (imageBuffer[29] << 8)) & 0x3FFF);
+        }
+        // Check for VP8L (lossless) at offset 12
+        else if (imageBuffer[12] === 0x56 && imageBuffer[13] === 0x50 && imageBuffer[14] === 0x38 && imageBuffer[15] === 0x4C) {
+          // VP8L format: dimensions encoded in first 4 bytes after signature
+          const bits = (imageBuffer[21] | (imageBuffer[22] << 8) | (imageBuffer[23] << 16) | (imageBuffer[24] << 24));
+          width = (bits & 0x3FFF) + 1;
+          height = ((bits >> 14) & 0x3FFF) + 1;
+        }
+      }
+    }
+    
+    // Validate dimensions (min 100x100, max 4096x4096)
+    const MIN_DIMENSION = 100;
+    const MAX_DIMENSION = 4096;
+    
+    if (width < MIN_DIMENSION || height < MIN_DIMENSION) {
+      console.log(`Image too small: ${width}x${height}`);
+      return new Response(JSON.stringify({ 
+        error: `Imagem muito pequena. Dimensões mínimas: ${MIN_DIMENSION}x${MIN_DIMENSION}px.` 
+      }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    
+    if (width > MAX_DIMENSION || height > MAX_DIMENSION) {
+      console.log(`Image too large: ${width}x${height}`);
+      return new Response(JSON.stringify({ 
+        error: `Imagem muito grande. Dimensões máximas: ${MAX_DIMENSION}x${MAX_DIMENSION}px.` 
+      }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    
+    console.log(`Image validated: ${width}x${height}px, format: ${isPNG ? 'PNG' : isJPEG ? 'JPEG' : 'WebP'}`);
+
     const extension = isPNG ? 'png' : isJPEG ? 'jpg' : 'webp';
     const contentType = isPNG ? 'image/png' : isJPEG ? 'image/jpeg' : 'image/webp';
     const fileName = `${user.id}/${Date.now()}.${extension}`;
