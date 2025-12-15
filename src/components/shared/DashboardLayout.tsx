@@ -26,7 +26,9 @@ export function DashboardLayout({
           
 
           <main className="flex-1 overflow-auto p-6">
-            {children}
+            <div className="max-w-[1440px] mx-auto w-full">
+              {children}
+            </div>
           </main>
         </div>
 
