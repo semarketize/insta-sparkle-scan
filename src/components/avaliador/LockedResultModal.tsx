@@ -44,9 +44,11 @@ export const LockedResultModal: React.FC<LockedResultModalProps> = ({
               </button>
             )}
             
-            <div className="w-12 h-12 mx-auto bg-primary/10 rounded-full flex items-center justify-center">
-              <Sparkles className="w-6 h-6 text-primary" />
-            </div>
+            <img 
+              src="/src/assets/logo_branca_avaliagram.webp" 
+              alt="Avaliagram" 
+              className="h-8 mx-auto"
+            />
             
             <div className="space-y-2">
               <h2 className="text-2xl font-bold text-white">
