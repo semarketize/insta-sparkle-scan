@@ -47,7 +47,7 @@ export const LockedResultModal: React.FC<LockedResultModalProps> = ({
             <img 
               src="/src/assets/logo_branca_avaliagram.webp" 
               alt="Avaliagram" 
-              className="h-8 mx-auto"
+              className="h-6 mx-auto"
             />
             
             <div className="space-y-2">
