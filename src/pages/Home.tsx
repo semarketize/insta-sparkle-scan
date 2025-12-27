@@ -6,9 +6,12 @@ import { HowItWorksSection } from '@/components/landing/HowItWorksSection';
 import { SocialProofSection } from '@/components/landing/SocialProofSection';
 import { GuaranteeSection } from '@/components/landing/GuaranteeSection';
 import { FAQSection } from '@/components/landing/FAQSection';
+import { Footer } from '@/components/landing/Footer';
 import { PricingCard } from '@/components/coins/PricingCard';
+
 export default function Home() {
-  return <div className="min-h-screen bg-gradient-app">
+  return (
+    <div className="min-h-screen bg-gradient-app">
       <UnifiedHeader />
       <HeroSection />
       <BenefitsSection />
@@ -37,6 +40,8 @@ export default function Home() {
 
       <GuaranteeSection />
       <FAQSection />
+      <Footer />
       <WhatsAppButton />
-    </div>;
+    </div>
+  );
 }
